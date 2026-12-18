@@ -1,567 +1,431 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demo · Biuro nieruchomości Warszawa</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/800.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/600.css">
-<style>
-:root{--ink:#14302B;--paper:#EEF1F0;--white:#fff;--river:#2F6E8E;--brass:#B8892E;--line:#C9D2CF;--muted:#5B6E69;
---display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;font-family:var(--body);font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper)}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-.demo-note{background:var(--brass);color:#1c1406;font-size:14px;text-align:center;padding:5px 12px;font-weight:600}
-.util{background:var(--ink);color:#DCE5E2;font-size:14px}
-.util .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:12px}
-.util a{text-decoration:none}
-.langs{display:flex;gap:2px}
-.langs button{font:inherit;font-size:13px;font-weight:600;background:none;border:0;color:#DCE5E2;padding:4px 8px;cursor:pointer;border-radius:3px}
-.langs button[aria-pressed="true"]{background:#fff;color:var(--ink)}
-header.top{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
-.logo{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
-nav.main{display:flex;gap:22px;font-weight:600;font-size:16px}
-nav.main a{text-decoration:none}
-nav.main a:hover{color:var(--river)}
-.cta-top{font-weight:600;text-decoration:none;background:var(--ink);color:#fff;padding:9px 16px;border-radius:4px}
-@media(max-width:980px){nav.main{display:none}}
-
-.hero{padding:40px 0 24px}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
-@media(max-width:980px){.hero-grid{grid-template-columns:1fr}}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,5vw,60px);line-height:1.02;letter-spacing:-.03em;margin:0 0 14px;max-width:13ch}
-.lead{font-size:19px;color:var(--muted);max-width:46ch;margin:0 0 24px}
-.tabs{display:flex;gap:0}
-.tabs button{font:inherit;font-weight:600;padding:11px 20px;border:1px solid var(--line);border-bottom:0;background:var(--paper);cursor:pointer;color:var(--muted);border-radius:6px 6px 0 0;margin-right:-1px}
-.tabs button[aria-selected="true"]{background:var(--white);color:var(--ink)}
-.search{background:var(--white);border:1px solid var(--line);border-radius:0 6px 6px 6px;padding:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.search label{display:flex;flex-direction:column;font-size:14px;font-weight:600;gap:5px}
-.search select,.search input{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
-.seg{grid-column:1/-1;display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.seg button{flex:1;font:inherit;font-weight:600;padding:10px;border:0;background:var(--paper);cursor:pointer;color:var(--ink)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
-.search .count{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.btn{font:inherit;font-weight:600;background:var(--river);color:#fff;border:0;border-radius:4px;padding:11px 20px;cursor:pointer;text-decoration:none;display:inline-block}
-.btn:hover{background:#255a75}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-.linkbtn{font:inherit;background:none;border:0;color:var(--river);text-decoration:underline;cursor:pointer;padding:0}
-
-.mapbox{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:16px 16px 8px}
-.mapbox h2{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 2px}
-.mapbox p{margin:0 0 4px;color:var(--muted);font-size:15px}
-#map{width:100%;height:auto;display:block}
-.district{cursor:pointer}
-.district path{fill:#D7E3DA;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;transition:fill .15s}
-.district:hover path,.district:focus path{fill:#B9CFC0}
-.district.on path{fill:var(--ink)}
-.district.empty path{fill:#E8EDE9}
-.lbl text{font-family:var(--display);font-weight:600;font-size:11px;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:rgba(255,255,255,.7);stroke-width:3px}
-.lbl.on text{fill:#fff;stroke:none}
-.lbl .n{font-family:var(--body);font-weight:600;font-size:11.5px;fill:#8A6418}
-.wisla{font:italic 600 13px var(--body);fill:#2F6E8E;paint-order:stroke;stroke:#fff;stroke-width:3px}
-.river-hl{fill:none;stroke:#7FB2CC;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:.7}
-.river{fill:none;stroke:#3E7FA0;stroke-width:6;pointer-events:none;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
-
-.entries{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:6px;background:var(--white);margin:8px 0 0}
-@media(max-width:860px){.entries{grid-template-columns:1fr 1fr}}
-.entries a{padding:18px 20px;text-decoration:none;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
-.entries a:last-child{border-right:0}
-.entries a:hover{background:var(--paper)}
-.entries b{font-family:var(--display);font-size:19px}
-.entries span{color:var(--muted);font-size:15px}
-
-.results{padding:36px 0 56px}
-.bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.bar h2{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.02em;margin:0}
-.bar select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:var(--white)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0}
-.card:hover{border-color:var(--ink)}
-.pic{aspect-ratio:4/3;display:block;width:100%;position:relative}
-.pic svg,.pic img{width:100%;height:100%;display:block;object-fit:cover}
-.pic{overflow:hidden;background:#DDE5E2}
-.tag{position:absolute;top:10px;left:10px;background:var(--white);font-size:13px;font-weight:600;padding:3px 8px;border-radius:3px}
-.tag.ex{left:auto;right:10px;background:var(--brass);color:#1c1406}
-.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.price{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.02em}
-.price small{font-family:var(--body);font-weight:400;font-size:14px;color:var(--muted);letter-spacing:0}
-.card h3{font-size:17px;margin:0;font-weight:600;line-height:1.3}
-.where{color:var(--muted);font-size:15px}
-.facts{display:flex;gap:16px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
-.facts b{font-family:var(--display);font-size:18px}
-.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:inherit;font-size:15px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:var(--white);color:var(--ink);cursor:pointer}
-.chips button[aria-pressed="true"]{background:var(--river);border-color:var(--river);color:#fff}
-.dlist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
-.dlist button{font:inherit;font-size:14px;padding:5px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);cursor:pointer;color:var(--ink)}
-.dlist button b{color:#8A6418;margin-left:4px}
-.dlist button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.dlist button[aria-pressed="true"] b{color:var(--brass)}
-.card{position:relative}
-.card-open{all:unset;display:flex;flex-direction:column;flex:1;cursor:pointer}
-.card-open:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}
-.tag.ex{left:10px;right:auto;top:auto;bottom:10px}
-.cmp-t{position:absolute;top:10px;right:10px;font:inherit;font-size:13px;font-weight:600;background:rgba(20,48,43,.82);color:#fff;border:0;border-radius:3px;padding:4px 9px;cursor:pointer;z-index:1}
-.cmp-t[aria-pressed="true"]{background:var(--brass);color:#1c1406}
-.card.in-cmp{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass)}
-.cmpbar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:10px 0;z-index:10;transform:translateY(110%);transition:transform .2s}
-.cmpbar.show{transform:none}
-.cmpbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
-.pills span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:3px;padding:4px 8px}
-.pills button{background:none;border:0;color:#fff;font-size:16px;cursor:pointer;padding:0 0 0 6px}
-.cmpbar .btn.ghost{color:#fff;border-color:#fff}
-#cmpdlg{padding:24px;width:min(900px,96vw)}
-.cmptab{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
-.cmptab th,.cmptab td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
-.cmptab th{background:var(--paper)}
-.cmptab th img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:6px;border-radius:3px}
-.cmptab .best{background:#E3EFE9;font-weight:700}
-.calc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px;margin:12px 0}
-.calc h3{font-family:var(--display);font-size:18px;margin:0 0 8px}
-.calc .cg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.calc label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:3px}
-.calc input{font:inherit;font-size:15px;padding:7px 8px;border:1px solid var(--line);border-radius:4px}
-.calc .res{font-family:var(--display);font-weight:800;font-size:26px;margin-top:10px}
-.calc small{color:var(--muted);display:block;font-size:13px;line-height:1.4}
-.empty{grid-column:1/-1;background:var(--white);border:1px dashed var(--line);padding:30px;text-align:center;border-radius:6px}
-
-section.band{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0}
-h2.h{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:24px;border-top:2px solid var(--ink)}
-@media(max-width:860px){.services{grid-template-columns:1fr}}
-.services div{padding:18px 22px 18px 0;border-bottom:1px solid var(--line)}
-.services h3{font-family:var(--display);font-size:20px;margin:0 0 4px}
-.services p{margin:0;color:var(--muted)}
-.sold{padding:56px 0}
-.sold-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0;margin-top:18px;border-top:1px solid var(--line)}
-.sold-list div{padding:14px 18px 14px 0;border-bottom:1px solid var(--line)}
-.sold-list b{font-family:var(--display);font-size:22px;display:block}
-.sold-list span{color:var(--muted);font-size:15px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-@media(max-width:860px){.two{grid-template-columns:1fr}}
-.steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:s}
-.steps li{counter-increment:s;padding:12px 0 12px 44px;position:relative;border-top:1px solid var(--line)}
-.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--display);font-weight:800;display:grid;place-items:center}
-form.val{display:grid;gap:12px;background:var(--paper);padding:22px;border-radius:6px;border:1px solid var(--line)}
-form.val label,.news label{display:flex;flex-direction:column;font-size:14px;font-weight:600;gap:5px}
-form.val input,form.val select,.news input[type=email]{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--white)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ok{background:#E3EFE9;border-left:4px solid var(--ink);padding:10px 12px;font-weight:600}
-.agents{padding:56px 0}
-.agents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;margin-top:20px}
-.agent{display:flex;gap:14px;align-items:center}
-.avatar{width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:22px;flex:none}
-.agent b{display:block}
-.agent span{color:var(--muted);font-size:15px}
-.news{background:var(--river);color:#fff;padding:40px 0}
-.news .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:center}
-@media(max-width:860px){.news .wrap{grid-template-columns:1fr}}
-.news h2{font-family:var(--display);font-size:28px;margin:0 0 6px}
-.news form{display:grid;gap:10px}
-.news .inl{display:flex;gap:10px}
-.news .inl input{flex:1}
-.news .btn{background:var(--ink)}
-.news .consent{flex-direction:row;align-items:flex-start;gap:8px;font-weight:400;font-size:13px;line-height:1.4}
-footer{background:var(--ink);color:#DCE5E2;padding:40px 0;font-size:15px}
-footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
-@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
-footer h4{font-family:var(--display);color:#fff;margin:0 0 8px;font-size:17px}
-footer p{margin:0 0 4px}
-
-dialog{border:0;padding:0;border-radius:8px;width:min(1000px,96vw);max-height:92vh;color:var(--ink)}
-dialog::backdrop{background:rgba(20,48,43,.55)}
-.dl{display:grid;grid-template-columns:1.25fr 1fr}
-@media(max-width:820px){.dl{grid-template-columns:1fr}}
-.gal{background:#DDE5E2}
-.gal .mainpic{aspect-ratio:4/3}
-.gal .mainpic svg,.gal .mainpic img{width:100%;height:100%;display:block;object-fit:cover}
-.thumbs{display:flex;gap:6px;padding:6px}
-.thumbs button{flex:1;aspect-ratio:4/3;border:2px solid transparent;padding:0;background:none;cursor:pointer;border-radius:3px;overflow:hidden}
-.thumbs button[aria-current="true"]{border-color:var(--ink)}
-.thumbs svg,.thumbs img{width:100%;height:100%;display:block;object-fit:cover}
-.info{padding:22px 24px;overflow:auto;max-height:92vh}
-.info h2{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.15;letter-spacing:-.02em;margin:4px 0 6px}
-.params{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-.params td{padding:7px 0;border-bottom:1px solid var(--line)}
-.params td:last-child{text-align:right;font-weight:600}
-.close{position:absolute;top:10px;right:10px;background:var(--white);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer;line-height:1;z-index:2}
-.contact{display:grid;gap:10px;margin-top:12px}
-.contact input,.contact textarea{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:4px}
-.minimap{border:1px solid var(--line);border-radius:4px;margin-top:6px}
-</style>
-</head>
-<body>
-<div class="demo-note" data-i="demo">Wersja demonstracyjna – oferty, nazwa biura i dane kontaktowe są przykładowe.</div>
-<div class="util"><div class="wrap">
-  <span><a href="tel:+48220000000">22 000 00 00</a> &nbsp; <a href="mailto:biuro@example.pl">biuro@example.pl</a></span>
-  <div class="langs" role="group" aria-label="Język strony">
-    <button data-l="pl" aria-pressed="true">PL</button><button data-l="en" aria-pressed="false">EN</button><button data-l="de" aria-pressed="false">DE</button><button data-l="uk" aria-pressed="false">UA</button><button data-l="ru" aria-pressed="false">RU</button>
-  </div>
-</div></div>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="14" width="10" height="18" fill="#14302B"/><rect x="13" y="2" width="9" height="30" fill="#2F6E8E"/><rect x="23" y="9" width="9" height="23" fill="#14302B"/><rect x="15.5" y="6" width="4" height="3" fill="#B8892E"/></svg>
-    Wiślana Nieruchomości
-  </a>
-  <nav class="main" aria-label="Menu">
-    <a href="#oferty" data-i="nav1">Oferty</a><a href="#oferty" data-i="nav2" id="nav-comm">Lokale komercyjne</a><a href="#uslugi" data-i="nav3">Usługi</a><a href="#sprzedaj" data-i="nav4">Sprzedaj</a><a href="#zespol" data-i="nav5">Zespół</a><a href="#kontakt" data-i="nav6">Kontakt</a>
-  </nav>
-  <a class="cta-top" href="#sprzedaj" data-i="cta">Bezpłatna wycena</a>
-</div></header>
-
-<main>
-<section class="hero"><div class="wrap">
-  <div class="hero-grid">
-    <div>
-      <h1 data-i="h1">Nieruchomości w Warszawie</h1>
-      <p class="lead" data-i="lead">Mieszkania, domy i lokale komercyjne we wszystkich dzielnicach. Wybierz dzielnicę na planie albo ustaw kryteria wyszukiwania.</p>
-      <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-cat="res" data-i="tab1">Mieszkalne</button>
-        <button role="tab" aria-selected="false" data-cat="com" data-i="tab2">Komercyjne</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wiślana Nieruchomości – demo strony biura nieruchomości</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/600.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/800.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/400.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/600.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="demo-note" data-i18n="demoNotice">
+      Wersja demonstracyjna – oferty, nazwa biura i dane kontaktowe są przykładowe.
+    </div>
+    <div class="util">
+      <div class="wrap">
+        <span
+          ><a href="tel:+48220000000">22 000 00 00</a> &nbsp;
+          <a href="mailto:biuro@example.pl">biuro@example.pl</a></span
+        >
+        <div class="langs" role="group" aria-label="Język strony">
+          <button data-lang="pl" aria-pressed="true">PL</button
+          ><button data-lang="en" aria-pressed="false">EN</button
+          ><button data-lang="de" aria-pressed="false">DE</button
+          ><button data-lang="uk" aria-pressed="false">UA</button
+          ><button data-lang="ru" aria-pressed="false">RU</button>
+        </div>
       </div>
-      <form class="search" onsubmit="event.preventDefault();document.getElementById('oferty').scrollIntoView()">
-        <div class="chips" role="group" id="chips">
-          <button type="button" data-chip="all" aria-pressed="true" data-i="chipAll">Wszystkie</button>
-          <button type="button" data-chip="ex" aria-pressed="false" data-i="e1">Oferty na wyłączność</button>
-          <button type="button" data-chip="bud" aria-pressed="false" id="chip-bud"></button>
-          <button type="button" data-chip="fam" aria-pressed="false" data-i="chipFam" id="chip-fam">3+ pokoje</button>
-        </div>
-        <div class="seg" role="group">
-          <button type="button" data-tx="sprzedaz" aria-pressed="true" data-i="buy">Kupno</button>
-          <button type="button" data-tx="wynajem" aria-pressed="false" data-i="rent">Wynajem</button>
-        </div>
-        <label><span data-i="type">Typ nieruchomości</span><select id="f-type"></select></label>
-        <label><span data-i="dist">Dzielnica</span><select id="f-dist"></select></label>
-        <label><span data-i="price">Cena do (zł)</span><input id="f-price" type="number" inputmode="numeric" min="0" step="10000"></label>
-        <label><span data-i="area">Powierzchnia od (m²)</span><input id="f-area" type="number" inputmode="numeric" min="0" step="5"></label>
-        <label id="rooms-l"><span data-i="rooms">Liczba pokoi</span><select id="f-rooms"><option value="">–</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
-        <div class="count"><button type="button" class="linkbtn" id="reset" data-i="reset">Wyczyść filtry</button><button class="btn" type="submit" id="showbtn"></button></div>
-      </form>
     </div>
-    <div class="mapbox">
-      <h2 data-i="maph">Plan dzielnic</h2>
-      <p data-i="mapp">Kliknij dzielnicę, aby zobaczyć tylko jej oferty. Liczba to oferty w bazie.</p>
-      <div class="dlist" id="dlist" role="group"></div>
-      <svg id="map" style="max-height:520px" viewBox="0 0 520 546" role="group" aria-label="Dzielnice Warszawy"></svg>
-    </div>
-  </div>
-  <div class="entries">
-    <a href="#oferty" id="e-ex"><b data-i="e1">Oferty na wyłączność</b><span data-i="e1s">Tylko u nas</span></a>
-    <a href="#zrealizowane"><b data-i="e2">Zrealizowane</b><span data-i="e2s">Ostatnie transakcje</span></a>
-    <a href="#sprzedaj"><b data-i="e3">Sprzedaj z nami</b><span data-i="e3s">Wycena w 24 godziny</span></a>
-    <a href="#oferty" id="e-com"><b data-i="e4">Lokale komercyjne</b><span data-i="e4s">Biura, lokale, magazyny</span></a>
-  </div>
-</div></section>
-
-<section class="results" id="oferty"><div class="wrap">
-  <div class="bar"><h2 id="res-title"></h2>
-    <label><span data-i="sort">Sortuj</span>:
-      <select id="sort"><option value="new" data-i="s1">Najnowsze</option><option value="pa" data-i="s2">Cena rosnąco</option><option value="pd" data-i="s3">Cena malejąco</option><option value="m2" data-i="s4">Cena za m²</option></select>
-    </label>
-  </div>
-  <div class="grid" id="grid" aria-live="polite"></div>
-</div></section>
-
-<section class="band" id="uslugi"><div class="wrap">
-  <h2 class="h" data-i="svh">Usługi</h2>
-  <div class="services">
-    <div><h3 data-i="sv1">Pośrednictwo</h3><p data-i="sv1p">Sprzedaż i wynajem od wyceny do aktu notarialnego.</p></div>
-    <div><h3 data-i="sv2">Doradztwo kredytowe</h3><p data-i="sv2p">Porównanie ofert banków i pomoc w kompletowaniu dokumentów.</p></div>
-    <div><h3 data-i="sv3">Zarządzanie najmem</h3><p data-i="sv3p">Wybór najemcy, umowy, rozliczenia mediów i odbiory lokalu.</p></div>
-    <div><h3 data-i="sv4">Home staging</h3><p data-i="sv4p">Przygotowanie wnętrza i sesja zdjęciowa przed publikacją oferty.</p></div>
-    <div><h3 data-i="sv5">Oferta dla deweloperów</h3><p data-i="sv5p">Sprzedaż lokali z inwestycji i obsługa klientów na etapie budowy.</p></div>
-    <div><h3 data-i="sv6">Lokale komercyjne</h3><p data-i="sv6p">Biura, lokale usługowe, magazyny i działki inwestycyjne.</p></div>
-  </div>
-</div></section>
-
-<section class="sold" id="zrealizowane"><div class="wrap">
-  <h2 class="h" data-i="soldh">Ostatnio zrealizowane</h2>
-  <div class="sold-list" id="sold"></div>
-</div></section>
-
-<section class="band" id="sprzedaj"><div class="wrap two">
-  <div>
-    <h2 class="h" data-i="sellh">Chcesz sprzedać lub wynająć nieruchomość?</h2>
-    <p data-i="sellp">Wycenimy ją na podstawie transakcji z Twojej dzielnicy, przygotujemy zdjęcia i opis, a potem pokażemy kupującym z naszej bazy.</p>
-    <ol class="steps"><li data-i="st1">Bezpłatna wycena i rozmowa o oczekiwaniach</li><li data-i="st2">Home staging, sesja zdjęciowa i rzut mieszkania</li><li data-i="st3">Publikacja na portalach i prezentacje z agentem</li><li data-i="st4">Negocjacje, umowa i obsługa u notariusza</li></ol>
-  </div>
-  <form class="val" id="valform">
-    <h3 style="font-family:var(--display);margin:0;font-size:22px" data-i="valh">Zamów bezpłatną wycenę</h3>
-    <div class="row2"><label><span data-i="type">Typ</span><select><option>Mieszkanie</option><option>Dom</option><option>Lokal</option><option>Działka</option></select></label><label><span data-i="aream">Powierzchnia (m²)</span><input type="number" min="0" required></label></div>
-    <label><span data-i="addr">Adres lub dzielnica</span><input type="text" required></label>
-    <div class="row2"><label><span data-i="name">Imię</span><input type="text" required autocomplete="given-name"></label><label><span data-i="tel">Telefon</span><input type="tel" required autocomplete="tel"></label></div>
-    <button class="btn" type="submit" data-i="valb">Zamów wycenę</button>
-    <div class="ok" id="valok" hidden data-i="valok">Dziękujemy. Agent oddzwoni w ciągu jednego dnia roboczego.</div>
-  </form>
-</div></section>
-
-<section class="agents" id="zespol"><div class="wrap">
-  <h2 class="h" data-i="teamh">Zespół</h2>
-  <p style="max-width:60ch;color:var(--muted);margin:0" data-i="teamp">Każdy agent prowadzi oferty w swoich dzielnicach, więc dzwoniąc, rozmawiasz z osobą, która zna okolicę.</p>
-  <div class="agents-grid" id="agents"></div>
-</div></section>
-
-<section class="news"><div class="wrap">
-  <div><h2 data-i="nwh">Nowe oferty na e-mail</h2><p style="margin:0" data-i="nwp">Raz w tygodniu wyślemy oferty z wybranych dzielnic.</p></div>
-  <form id="nform">
-    <div class="inl"><input type="email" required aria-label="E-mail" placeholder="e-mail"><button class="btn" type="submit" data-i="nwb">Zapisz się</button></div>
-    <label class="consent"><input type="checkbox" required><span data-i="nwc">Zgadzam się na otrzymywanie informacji handlowych drogą elektroniczną. Zgodę mogę wycofać w każdej chwili. Szczegóły w polityce prywatności.</span></label>
-    <div class="ok" id="nok" hidden style="color:var(--ink)" data-i="nwok">Zapisano. Pierwszy e-mail przyjdzie w najbliższy poniedziałek.</div>
-  </form>
-</div></section>
-</main>
-<div class="cmpbar" id="cmpbar" aria-live="polite"><div class="wrap">
-  <div class="pills" id="pills"></div>
-  <div style="display:flex;gap:8px"><button class="btn ghost" type="button" id="cmpclear" data-i="cmpClear">Wyczyść</button><button class="btn" type="button" id="cmpopen"></button></div>
-</div></div>
-<dialog id="cmpdlg" aria-labelledby="cmp-h"><div style="position:relative">
-  <button class="close" id="cmpclose" aria-label="Zamknij" style="top:-8px;right:-8px">×</button>
-  <h2 id="cmp-h" class="h" style="font-size:26px;margin:0" data-i="cmpTitle">Porównanie ofert</h2>
-  <div id="cmpbody" style="overflow-x:auto"></div>
-</div></dialog>
-
-<footer id="kontakt"><div class="wrap">
-  <div><h4>Wiślana Nieruchomości</h4><p>ul. Przykładowa 1, 00-001 Warszawa</p><p data-i="hours">pon.–pt. 9:00–18:00, sob. 10:00–14:00</p></div>
-  <div><h4 data-i="nav6">Kontakt</h4><p><a href="tel:+48220000000">22 000 00 00</a></p><p><a href="mailto:biuro@example.pl">biuro@example.pl</a></p></div>
-  <div><h4 data-i="nav3">Usługi</h4><p data-i="sv1">Pośrednictwo</p><p data-i="sv3">Zarządzanie najmem</p><p data-i="sv4">Home staging</p></div>
-  <div><h4 data-i="lic">Licencja</h4><p data-i="licp">Ubezpieczenie OC pośrednika w obrocie nieruchomościami</p><p style="opacity:.7;font-size:13px;margin-top:10px">Zdjęcia: Pexels · Granice dzielnic: dane otwarte</p></div>
-</div></footer>
-
-<dialog id="dlg" aria-labelledby="d-title"><div style="position:relative">
-  <button class="close" id="dclose" aria-label="Zamknij">×</button>
-  <div class="dl">
-    <div class="gal"><div class="mainpic" id="d-main"></div><div class="thumbs" id="d-thumbs"></div></div>
-    <div class="info">
-      <div class="where" id="d-where"></div><h2 id="d-title"></h2><div class="price" id="d-price"></div>
-      <table class="params" id="d-params"></table><p id="d-desc" style="margin:0 0 10px"></p>
-      <div class="calc" id="calc">
-        <h3 data-i="mh">Kalkulator kredytu</h3>
-        <div class="cg">
-          <label><span data-i="mPrice">Cena (zł)</span><input type="number" id="m-price" step="10000" min="0"></label>
-          <label><span data-i="mDown">Wkład własny (%)</span><input type="number" id="m-down" value="20" min="0" max="90"></label>
-          <label><span data-i="mYears">Okres (lata)</span><input type="number" id="m-years" value="25" min="5" max="35"></label>
-          <label><span data-i="mRate">Oprocentowanie (%)</span><input type="number" id="m-rate" value="7" min="0" max="20" step="0.1"></label>
-        </div>
-        <div class="res" id="m-res"></div>
-        <small id="m-det"></small>
-        <small data-i="mNote">Oprocentowanie przykładowe – sprawdź aktualną ofertę banku. Wynik jest orientacyjny.</small>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="#">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="2" y="14" width="10" height="18" fill="#14302B" />
+            <rect x="13" y="2" width="9" height="30" fill="#2F6E8E" />
+            <rect x="23" y="9" width="9" height="23" fill="#14302B" />
+            <rect x="15.5" y="6" width="4" height="3" fill="#B8892E" />
+          </svg>
+          Wiślana Nieruchomości
+        </a>
+        <nav class="main" aria-label="Menu">
+          <a href="#oferty" data-i18n="navListings">Oferty</a
+          ><a href="#oferty" data-i18n="navCommercial" id="nav-commercial">Lokale komercyjne</a
+          ><a href="#uslugi" data-i18n="navServices">Usługi</a
+          ><a href="#sprzedaj" data-i18n="navSell">Sprzedaj</a><a href="#zespol" data-i18n="navTeam">Zespół</a
+          ><a href="#kontakt" data-i18n="navContact">Kontakt</a>
+        </nav>
+        <a class="cta-top" href="#sprzedaj" data-i18n="ctaValuation">Bezpłatna wycena</a>
       </div>
-      <svg class="minimap" id="d-map" viewBox="0 0 520 546" width="100%" aria-hidden="true"></svg>
-      <form class="contact" id="dform"><b id="d-agent"></b>
-        <input type="text" required aria-label="Imię" data-ph="name"><input type="tel" required aria-label="Telefon" data-ph="tel">
-        <textarea rows="2" aria-label="Wiadomość" id="d-msg"></textarea>
-        <button class="btn" type="submit" data-i="book">Umów oglądanie</button>
-        <div class="ok" id="dok" hidden data-i="dok">Wiadomość wysłana. Agent zadzwoni, aby ustalić termin.</div>
-      </form>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div>
+              <h1 data-i18n="heroTitle">Nieruchomości w Warszawie</h1>
+              <p class="lead" data-i18n="heroLead">
+                Mieszkania, domy i lokale komercyjne we wszystkich dzielnicach. Wybierz dzielnicę na planie
+                albo ustaw kryteria wyszukiwania.
+              </p>
+              <div class="tabs" role="tablist">
+                <button
+                  role="tab"
+                  aria-selected="true"
+                  data-category="residential"
+                  data-i18n="tabResidential"
+                >
+                  Mieszkalne
+                </button>
+                <button role="tab" aria-selected="false" data-category="commercial" data-i18n="tabCommercial">
+                  Komercyjne
+                </button>
+              </div>
+              <form class="search">
+                <div class="chips" role="group" id="quick-filters">
+                  <button type="button" data-quick="all" aria-pressed="true" data-i18n="quickAll">
+                    Wszystkie
+                  </button>
+                  <button
+                    type="button"
+                    data-quick="exclusive"
+                    aria-pressed="false"
+                    data-i18n="exclusiveTitle"
+                  >
+                    Oferty na wyłączność
+                  </button>
+                  <button type="button" data-quick="budget" aria-pressed="false" id="quick-budget"></button>
+                  <button
+                    type="button"
+                    data-quick="family"
+                    aria-pressed="false"
+                    data-i18n="quickFamily"
+                    id="quick-family"
+                  >
+                    3+ pokoje
+                  </button>
+                </div>
+                <div class="deal-switch" role="group">
+                  <button type="button" data-deal="sale" aria-pressed="true" data-i18n="dealBuy">
+                    Kupno
+                  </button>
+                  <button type="button" data-deal="rent" aria-pressed="false" data-i18n="dealRent">
+                    Wynajem
+                  </button>
+                </div>
+                <label
+                  ><span data-i18n="fieldType">Typ nieruchomości</span
+                  ><select id="filter-type"></select
+                ></label>
+                <label
+                  ><span data-i18n="fieldDistrict">Dzielnica</span
+                  ><select id="filter-district"></select
+                ></label>
+                <label
+                  ><span data-i18n="fieldMaxPrice">Cena do (zł)</span
+                  ><input id="filter-price" type="number" inputmode="numeric" min="0" step="10000"
+                /></label>
+                <label
+                  ><span data-i18n="fieldMinArea">Powierzchnia od (m²)</span
+                  ><input id="filter-area" type="number" inputmode="numeric" min="0" step="5"
+                /></label>
+                <label id="filter-rooms-field"
+                  ><span data-i18n="fieldRooms">Liczba pokoi</span
+                  ><select id="filter-rooms">
+                    <option value="">–</option>
+                    <option value="1">1+</option>
+                    <option value="2">2+</option>
+                    <option value="3">3+</option>
+                    <option value="4">4+</option>
+                  </select></label
+                >
+                <div class="count">
+                  <button type="button" class="linkbtn" id="filter-reset" data-i18n="clearFilters">
+                    Wyczyść filtry</button
+                  ><button class="btn" type="submit" id="show-results"></button>
+                </div>
+              </form>
+            </div>
+            <div class="mapbox">
+              <h2 data-i18n="mapTitle">Plan dzielnic</h2>
+              <p data-i18n="mapHint">
+                Kliknij dzielnicę, aby zobaczyć tylko jej oferty. Liczba to oferty w bazie.
+              </p>
+              <div class="district-list" id="district-list" role="group"></div>
+              <svg id="district-map" viewBox="0 0 520 546" role="group" aria-label="Dzielnice Warszawy"></svg>
+            </div>
+          </div>
+          <div class="entries">
+            <a href="#oferty" id="entry-exclusive"
+              ><b data-i18n="exclusiveTitle">Oferty na wyłączność</b
+              ><span data-i18n="exclusiveHint">Tylko u nas</span></a
+            >
+            <a href="#zrealizowane"
+              ><b data-i18n="completedTitle">Zrealizowane</b
+              ><span data-i18n="completedHint">Ostatnie transakcje</span></a
+            >
+            <a href="#sprzedaj"
+              ><b data-i18n="sellWithUsTitle">Sprzedaj z nami</b
+              ><span data-i18n="sellWithUsHint">Wycena w 24 godziny</span></a
+            >
+            <a href="#oferty" id="entry-commercial"
+              ><b data-i18n="commercialTitle">Lokale komercyjne</b
+              ><span data-i18n="commercialHint">Biura, lokale, magazyny</span></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="results" id="oferty">
+        <div class="wrap">
+          <div class="bar">
+            <h2 id="results-title"></h2>
+            <label
+              ><span data-i18n="sortLabel">Sortuj</span>:
+              <select id="results-sort">
+                <option value="newest" data-i18n="sortNewest">Najnowsze</option>
+                <option value="priceAsc" data-i18n="sortPriceAsc">Cena rosnąco</option>
+                <option value="priceDesc" data-i18n="sortPriceDesc">Cena malejąco</option>
+                <option value="pricePerM2" data-i18n="sortPricePerM2">Cena za m²</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid" id="results-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="band" id="uslugi">
+        <div class="wrap">
+          <h2 class="h" data-i18n="servicesTitle">Usługi</h2>
+          <div class="services">
+            <div>
+              <h3 data-i18n="serviceBrokerage">Pośrednictwo</h3>
+              <p data-i18n="serviceBrokerageText">Sprzedaż i wynajem od wyceny do aktu notarialnego.</p>
+            </div>
+            <div>
+              <h3 data-i18n="serviceMortgage">Doradztwo kredytowe</h3>
+              <p data-i18n="serviceMortgageText">
+                Porównanie ofert banków i pomoc w kompletowaniu dokumentów.
+              </p>
+            </div>
+            <div>
+              <h3 data-i18n="serviceRental">Zarządzanie najmem</h3>
+              <p data-i18n="serviceRentalText">Wybór najemcy, umowy, rozliczenia mediów i odbiory lokalu.</p>
+            </div>
+            <div>
+              <h3 data-i18n="serviceStaging">Home staging</h3>
+              <p data-i18n="serviceStagingText">
+                Przygotowanie wnętrza i sesja zdjęciowa przed publikacją oferty.
+              </p>
+            </div>
+            <div>
+              <h3 data-i18n="serviceDevelopers">Oferta dla deweloperów</h3>
+              <p data-i18n="serviceDevelopersText">
+                Sprzedaż lokali z inwestycji i obsługa klientów na etapie budowy.
+              </p>
+            </div>
+            <div>
+              <h3 data-i18n="serviceCommercial">Lokale komercyjne</h3>
+              <p data-i18n="serviceCommercialText">
+                Biura, lokale usługowe, magazyny i działki inwestycyjne.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sold" id="zrealizowane">
+        <div class="wrap">
+          <h2 class="h" data-i18n="completedSectionTitle">Ostatnio zrealizowane</h2>
+          <div class="sold-list" id="completed-list"></div>
+        </div>
+      </section>
+
+      <section class="band" id="sprzedaj">
+        <div class="wrap two">
+          <div>
+            <h2 class="h" data-i18n="sellTitle">Chcesz sprzedać lub wynająć nieruchomość?</h2>
+            <p data-i18n="sellText">
+              Wycenimy ją na podstawie transakcji z Twojej dzielnicy, przygotujemy zdjęcia i opis, a potem
+              pokażemy kupującym z naszej bazy.
+            </p>
+            <ol class="steps">
+              <li data-i18n="sellStep1">Bezpłatna wycena i rozmowa o oczekiwaniach</li>
+              <li data-i18n="sellStep2">Home staging, sesja zdjęciowa i rzut mieszkania</li>
+              <li data-i18n="sellStep3">Publikacja na portalach i prezentacje z agentem</li>
+              <li data-i18n="sellStep4">Negocjacje, umowa i obsługa u notariusza</li>
+            </ol>
+          </div>
+          <form class="valuation" id="valuation-form">
+            <h3 data-i18n="valuationTitle">Zamów bezpłatną wycenę</h3>
+            <div class="form-row">
+              <label
+                ><span data-i18n="fieldType">Typ</span
+                ><select>
+                  <option>Mieszkanie</option>
+                  <option>Dom</option>
+                  <option>Lokal</option>
+                  <option>Działka</option>
+                </select></label
+              ><label
+                ><span data-i18n="fieldArea">Powierzchnia (m²)</span><input type="number" min="0" required
+              /></label>
+            </div>
+            <label
+              ><span data-i18n="fieldAddress">Adres lub dzielnica</span><input type="text" required
+            /></label>
+            <div class="form-row">
+              <label
+                ><span data-i18n="fieldName">Imię</span
+                ><input type="text" required autocomplete="given-name" /></label
+              ><label
+                ><span data-i18n="fieldPhone">Telefon</span><input type="tel" required autocomplete="tel"
+              /></label>
+            </div>
+            <button class="btn" type="submit" data-i18n="valuationSubmit">Zamów wycenę</button>
+            <div class="ok" id="valuation-thanks" hidden data-i18n="valuationThanks">
+              Dziękujemy. Agent oddzwoni w ciągu jednego dnia roboczego.
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="agents" id="zespol">
+        <div class="wrap">
+          <h2 class="h" data-i18n="teamTitle">Zespół</h2>
+          <p class="team-intro" data-i18n="teamText">
+            Każdy agent prowadzi oferty w swoich dzielnicach, więc dzwoniąc, rozmawiasz z osobą, która zna
+            okolicę.
+          </p>
+          <div class="agents-grid" id="team-list"></div>
+        </div>
+      </section>
+
+      <section class="newsletter">
+        <div class="wrap">
+          <div>
+            <h2 data-i18n="newsletterTitle">Nowe oferty na e-mail</h2>
+            <p data-i18n="newsletterText">Raz w tygodniu wyślemy oferty z wybranych dzielnic.</p>
+          </div>
+          <form id="newsletter-form">
+            <div class="inl">
+              <input type="email" required aria-label="E-mail" placeholder="e-mail" /><button
+                class="btn"
+                type="submit"
+                data-i18n="newsletterSubmit"
+              >
+                Zapisz się
+              </button>
+            </div>
+            <label class="consent"
+              ><input type="checkbox" required /><span data-i18n="newsletterConsent"
+                >Zgadzam się na otrzymywanie informacji handlowych drogą elektroniczną. Zgodę mogę wycofać w
+                każdej chwili. Szczegóły w polityce prywatności.</span
+              ></label
+            >
+            <div class="ok" id="newsletter-thanks" hidden data-i18n="newsletterThanks">
+              Zapisano. Pierwszy e-mail przyjdzie w najbliższy poniedziałek.
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <div class="compare-bar" id="compare-bar" aria-live="polite">
+      <div class="wrap">
+        <div class="compare-pills" id="compare-pills"></div>
+        <div class="compare-actions">
+          <button class="btn ghost" type="button" id="compare-clear" data-i18n="compareClear">Wyczyść</button
+          ><button class="btn" type="button" id="compare-open"></button>
+        </div>
+      </div>
     </div>
-  </div>
-</div></dialog>
+    <dialog id="compare-dialog" aria-labelledby="compare-heading">
+      <div class="dialog-inner">
+        <button class="close" id="compare-close" aria-label="Zamknij">×</button>
+        <h2 id="compare-heading" class="h" data-i18n="compareTitle">Porównanie ofert</h2>
+        <div id="compare-body"></div>
+      </div>
+    </dialog>
 
-<script>
-/* ---------- i18n ---------- */
-const T={
-pl:{},
-en:{chipAll:"All",chipFam:"3+ rooms",chipBudS:"Up to 1.2m PLN",chipBudR:"Up to 6,000 PLN / month",cmpAdd:"+ Compare",cmpIn:"In comparison",cmpOpen:"Compare",cmpClear:"Clear",cmpTitle:"Compare listings",cmpNeed:"Select at least 2 listings to see the table.",cmpMax:"You can compare up to 3 listings.",rPrice:"Price",rPsm:"Price per m²",rArea:"Area",rRooms:"Rooms",rYear:"Year built",rDist:"District",rMonthly:"Payment (20%, 25 yrs, 7%)",mh:"Mortgage calculator",mPrice:"Price (PLN)",mDown:"Down payment (%)",mYears:"Term (years)",mRate:"Interest rate (%)",mPer:"/ month",mLoan:"Loan amount",mInt:"total interest approx.",mNote:"Example interest rate – check your bank’s current offer. The result is an estimate.",allD:"All of Warsaw",demo:"Demo version – listings, agency name and contact details are examples.",nav1:"Listings",nav2:"Commercial",nav3:"Services",nav4:"Sell",nav5:"Team",nav6:"Contact",cta:"Free valuation",h1:"Real estate in Warsaw",lead:"Apartments, houses and commercial premises in every district. Pick a district on the map or set your search criteria.",tab1:"Residential",tab2:"Commercial",buy:"Buy",rent:"Rent",type:"Property type",dist:"District",price:"Max price (PLN)",area:"Min. area (m²)",rooms:"Rooms",reset:"Clear filters",maph:"District map",mapp:"Click a district to see only its listings. The number shows listings in our database.",e1:"Exclusive listings",e1s:"Only with us",e2:"Completed deals",e2s:"Recent transactions",e3:"Sell with us",e3s:"Valuation within 24 hours",e4:"Commercial",e4s:"Offices, retail, warehouses",sort:"Sort",s1:"Newest",s2:"Price: low to high",s3:"Price: high to low",s4:"Price per m²",svh:"Services",sv1:"Brokerage",sv1p:"Sales and rentals from valuation to the notarial deed.",sv2:"Mortgage advice",sv2p:"Comparing bank offers and help with the paperwork.",sv3:"Rental management",sv3p:"Tenant screening, contracts, utility settlements and handovers.",sv4:"Home staging",sv4p:"Preparing the interior and a photo shoot before the listing goes live.",sv5:"For developers",sv5p:"Selling units in new projects and handling buyers during construction.",sv6:"Commercial property",sv6p:"Offices, retail units, warehouses and investment plots.",soldh:"Recently completed",sellh:"Want to sell or rent out your property?",sellp:"We value it using transactions from your district, prepare photos and a description, then show it to buyers from our database.",st1:"Free valuation and a talk about your expectations",st2:"Home staging, photo shoot and floor plan",st3:"Listing on portals and viewings with an agent",st4:"Negotiation, contract and the notary appointment",valh:"Request a free valuation",aream:"Area (m²)",addr:"Address or district",name:"First name",tel:"Phone",valb:"Request valuation",valok:"Thank you. An agent will call you back within one business day.",teamh:"Team",teamp:"Each agent handles listings in their own districts, so when you call, you talk to someone who knows the area.",nwh:"New listings by e-mail",nwp:"Once a week we send listings from the districts you choose.",nwb:"Subscribe",nwc:"I agree to receive commercial information by e-mail. I can withdraw my consent at any time. Details in the privacy policy.",nwok:"Subscribed. Your first e-mail arrives next Monday.",hours:"Mon–Fri 9:00–18:00, Sat 10:00–14:00",lic:"Licence",licp:"Professional liability insurance for real estate brokers",book:"Book a viewing",dok:"Message sent. The agent will call to arrange a time.",
- sale:"For sale",forrent:"For rent",all:"All of Warsaw",show:"Show listings",none:"No listings match these criteria.",noneh:"Raise the budget, pick another district or clear the filters.",perm:"/ month",any:"Any",rr:["room","rooms","rooms"],yr:"built",exc:"Exclusive",sold:"Sold",days:"days",agent:"Agent",msg:"Hello, please contact me about listing",p:{area:"Area",rooms:"Rooms",floor:"Floor",year:"Year built",tx:"Transaction",no:"Listing no."},types:{mieszkanie:"Apartment",dom:"House",dzialka:"Plot",biuro:"Office",lokal:"Retail unit",magazyn:"Warehouse"}},
-de:{chipAll:"Alle",chipFam:"3+ Zimmer",chipBudS:"Bis 1,2 Mio. PLN",chipBudR:"Bis 6.000 PLN / Monat",cmpAdd:"+ Vergleichen",cmpIn:"Im Vergleich",cmpOpen:"Vergleichen",cmpClear:"Leeren",cmpTitle:"Angebote vergleichen",cmpNeed:"Wählen Sie mindestens 2 Angebote, um die Tabelle zu sehen.",cmpMax:"Sie können höchstens 3 Angebote vergleichen.",rPrice:"Preis",rPsm:"Preis pro m²",rArea:"Fläche",rRooms:"Zimmer",rYear:"Baujahr",rDist:"Stadtteil",rMonthly:"Rate (20 %, 25 J., 7 %)",mh:"Kreditrechner",mPrice:"Preis (PLN)",mDown:"Eigenkapital (%)",mYears:"Laufzeit (Jahre)",mRate:"Zinssatz (%)",mPer:"/ Monat",mLoan:"Kreditbetrag",mInt:"Zinsen insgesamt ca.",mNote:"Beispielzinssatz – prüfen Sie das aktuelle Angebot Ihrer Bank. Das Ergebnis ist eine Schätzung.",allD:"Ganz Warschau",demo:"Demoversion – Angebote, Firmenname und Kontaktdaten sind Beispiele.",nav1:"Angebote",nav2:"Gewerbe",nav3:"Leistungen",nav4:"Verkaufen",nav5:"Team",nav6:"Kontakt",cta:"Kostenlose Bewertung",h1:"Immobilien in Warschau",lead:"Wohnungen, Häuser und Gewerbeflächen in allen Stadtteilen. Wählen Sie einen Stadtteil auf der Karte oder legen Sie Suchkriterien fest.",tab1:"Wohnen",tab2:"Gewerbe",buy:"Kaufen",rent:"Mieten",type:"Objektart",dist:"Stadtteil",price:"Preis bis (PLN)",area:"Fläche ab (m²)",rooms:"Zimmer",reset:"Filter zurücksetzen",maph:"Stadtteilplan",mapp:"Klicken Sie auf einen Stadtteil, um nur dessen Angebote zu sehen. Die Zahl zeigt die Angebote in unserer Datenbank.",e1:"Exklusivangebote",e1s:"Nur bei uns",e2:"Abgeschlossen",e2s:"Letzte Transaktionen",e3:"Mit uns verkaufen",e3s:"Bewertung in 24 Stunden",e4:"Gewerbeflächen",e4s:"Büros, Läden, Lager",sort:"Sortieren",s1:"Neueste",s2:"Preis aufsteigend",s3:"Preis absteigend",s4:"Preis pro m²",svh:"Leistungen",sv1:"Vermittlung",sv1p:"Verkauf und Vermietung von der Bewertung bis zum Notartermin.",sv2:"Finanzierungsberatung",sv2p:"Vergleich von Bankangeboten und Hilfe bei den Unterlagen.",sv3:"Mietverwaltung",sv3p:"Mieterauswahl, Verträge, Nebenkostenabrechnung und Übergaben.",sv4:"Home Staging",sv4p:"Vorbereitung der Räume und Fotoshooting vor der Veröffentlichung.",sv5:"Für Bauträger",sv5p:"Verkauf von Einheiten aus Neubauprojekten und Kundenbetreuung während der Bauphase.",sv6:"Gewerbeimmobilien",sv6p:"Büros, Ladenlokale, Lagerhallen und Investitionsgrundstücke.",soldh:"Zuletzt abgeschlossen",sellh:"Möchten Sie Ihre Immobilie verkaufen oder vermieten?",sellp:"Wir bewerten sie anhand von Transaktionen aus Ihrem Stadtteil, erstellen Fotos und Beschreibung und zeigen sie Käufern aus unserer Datenbank.",st1:"Kostenlose Bewertung und Gespräch über Ihre Erwartungen",st2:"Home Staging, Fotoshooting und Grundriss",st3:"Veröffentlichung auf Portalen und Besichtigungen mit Makler",st4:"Verhandlungen, Vertrag und Notartermin",valh:"Kostenlose Bewertung anfordern",aream:"Fläche (m²)",addr:"Adresse oder Stadtteil",name:"Vorname",tel:"Telefon",valb:"Bewertung anfordern",valok:"Vielen Dank. Ein Makler ruft Sie innerhalb eines Werktags zurück.",teamh:"Team",teamp:"Jeder Makler betreut Angebote in seinen Stadtteilen – Sie sprechen mit jemandem, der die Gegend kennt.",nwh:"Neue Angebote per E-Mail",nwp:"Einmal pro Woche senden wir Angebote aus den gewählten Stadtteilen.",nwb:"Abonnieren",nwc:"Ich willige ein, Werbeinformationen per E-Mail zu erhalten. Die Einwilligung kann ich jederzeit widerrufen. Details in der Datenschutzerklärung.",nwok:"Angemeldet. Die erste E-Mail kommt am nächsten Montag.",hours:"Mo–Fr 9:00–18:00, Sa 10:00–14:00",lic:"Lizenz",licp:"Berufshaftpflichtversicherung für Immobilienmakler",book:"Besichtigung vereinbaren",dok:"Nachricht gesendet. Der Makler ruft Sie zur Terminabsprache an.",
- sale:"Zum Kauf",forrent:"Zur Miete",all:"Ganz Warschau",show:"Angebote anzeigen",none:"Keine Angebote für diese Kriterien.",noneh:"Erhöhen Sie das Budget, wählen Sie einen anderen Stadtteil oder setzen Sie die Filter zurück.",perm:"/ Monat",any:"Beliebig",rr:["Zimmer","Zimmer","Zimmer"],yr:"Baujahr",exc:"Exklusiv",sold:"Verkauft",days:"Tage",agent:"Makler",msg:"Guten Tag, bitte kontaktieren Sie mich zum Angebot",p:{area:"Fläche",rooms:"Zimmer",floor:"Etage",year:"Baujahr",tx:"Transaktion",no:"Angebotsnr."},types:{mieszkanie:"Wohnung",dom:"Haus",dzialka:"Grundstück",biuro:"Büro",lokal:"Ladenlokal",magazyn:"Lager"}},
-ru:{chipAll:"Все",chipFam:"3+ комнаты",chipBudS:"До 1,2 млн зл",chipBudR:"До 6 000 зл / мес.",cmpAdd:"+ Сравнить",cmpIn:"В сравнении",cmpOpen:"Сравнить",cmpClear:"Очистить",cmpTitle:"Сравнение объявлений",cmpNeed:"Выберите минимум 2 объявления, чтобы увидеть таблицу.",cmpMax:"Можно сравнить не больше 3 объявлений.",rPrice:"Цена",rPsm:"Цена за м²",rArea:"Площадь",rRooms:"Комнаты",rYear:"Год постройки",rDist:"Район",rMonthly:"Платёж (20%, 25 лет, 7%)",mh:"Ипотечный калькулятор",mPrice:"Цена (зл)",mDown:"Первый взнос (%)",mYears:"Срок (лет)",mRate:"Процентная ставка (%)",mPer:"/ мес.",mLoan:"Сумма кредита",mInt:"проценты всего ок.",mNote:"Ставка примерная – уточните актуальное предложение банка. Результат ориентировочный.",allD:"Вся Варшава",
-demo:"Демоверсия – объявления, название агентства и контакты являются примерами.",nav1:"Объявления",nav2:"Коммерческая",nav3:"Услуги",nav4:"Продать",nav5:"Команда",nav6:"Контакты",cta:"Бесплатная оценка",h1:"Недвижимость в Варшаве",lead:"Квартиры, дома и коммерческие помещения во всех районах. Выберите район на карте или задайте критерии поиска.",tab1:"Жилая",tab2:"Коммерческая",buy:"Покупка",rent:"Аренда",type:"Тип недвижимости",dist:"Район",price:"Цена до (зл)",area:"Площадь от (м²)",rooms:"Комнаты",reset:"Сбросить фильтры",maph:"Карта районов",mapp:"Нажмите на район, чтобы увидеть только его объявления. Число – объявления в нашей базе.",e1:"Эксклюзивные предложения",e1s:"Только у нас",e2:"Завершённые сделки",e2s:"Последние сделки",e3:"Продайте с нами",e3s:"Оценка за 24 часа",e4:"Коммерческая недвижимость",e4s:"Офисы, магазины, склады",sort:"Сортировать",s1:"Самые новые",s2:"Цена по возрастанию",s3:"Цена по убыванию",s4:"Цена за м²",svh:"Услуги",sv1:"Посредничество",sv1p:"Продажа и аренда от оценки до нотариального акта.",sv2:"Ипотечные консультации",sv2p:"Сравнение предложений банков и помощь с документами.",sv3:"Управление арендой",sv3p:"Подбор арендатора, договоры, расчёты за коммунальные услуги, приёмка жилья.",sv4:"Хоум-стейджинг",sv4p:"Подготовка интерьера и фотосессия перед публикацией объявления.",sv5:"Для застройщиков",sv5p:"Продажа квартир в новостройках и сопровождение клиентов на этапе строительства.",sv6:"Коммерческая недвижимость",sv6p:"Офисы, торговые помещения, склады и инвестиционные участки.",soldh:"Недавно продано",sellh:"Хотите продать или сдать недвижимость?",sellp:"Оценим её по сделкам в вашем районе, подготовим фото и описание и покажем покупателям из нашей базы.",st1:"Бесплатная оценка и разговор о ваших ожиданиях",st2:"Хоум-стейджинг, фотосессия и план квартиры",st3:"Публикация на порталах и показы с агентом",st4:"Переговоры, договор и сопровождение у нотариуса",valh:"Заказать бесплатную оценку",aream:"Площадь (м²)",addr:"Адрес или район",name:"Имя",tel:"Телефон",valb:"Заказать оценку",valok:"Спасибо. Агент перезвонит в течение одного рабочего дня.",teamh:"Команда",teamp:"Каждый агент ведёт объявления в своих районах, поэтому вы говорите с человеком, который знает местность.",nwh:"Новые объявления на e-mail",nwp:"Раз в неделю отправляем объявления из выбранных районов.",nwb:"Подписаться",nwc:"Я согласен(на) получать коммерческую информацию по электронной почте. Согласие можно отозвать в любой момент. Подробности в политике конфиденциальности.",nwok:"Подписка оформлена. Первое письмо придёт в ближайший понедельник.",hours:"пн–пт 9:00–18:00, сб 10:00–14:00",lic:"Лицензия",licp:"Страхование ответственности посредника по недвижимости",book:"Записаться на просмотр",dok:"Сообщение отправлено. Агент позвонит, чтобы согласовать время.",
- sale:"Продажа",forrent:"Аренда",all:"Вся Варшава",show:"Показать объявления",none:"Нет объявлений по этим критериям.",noneh:"Увеличьте бюджет, выберите другой район или сбросьте фильтры.",perm:"/ мес.",any:"Любой",rr:["комната","комнаты","комнат"],yr:"год",exc:"Эксклюзив",sold:"Продано",days:"дней",agent:"Агент",msg:"Здравствуйте, прошу связаться со мной по объявлению",p:{area:"Площадь",rooms:"Комнаты",floor:"Этаж",year:"Год постройки",tx:"Сделка",no:"Номер объявления"},types:{mieszkanie:"Квартира",dom:"Дом",dzialka:"Участок",biuro:"Офис",lokal:"Торговое помещение",magazyn:"Склад"}},
-uk:{chipAll:"Усі",chipFam:"3+ кімнати",chipBudS:"До 1,2 млн зл",chipBudR:"До 6 000 зл / міс.",cmpAdd:"+ Порівняти",cmpIn:"У порівнянні",cmpOpen:"Порівняти",cmpClear:"Очистити",cmpTitle:"Порівняння оголошень",cmpNeed:"Оберіть щонайменше 2 оголошення, щоб побачити таблицю.",cmpMax:"Можна порівняти не більше 3 оголошень.",rPrice:"Ціна",rPsm:"Ціна за м²",rArea:"Площа",rRooms:"Кімнати",rYear:"Рік будівництва",rDist:"Район",rMonthly:"Платіж (20%, 25 р., 7%)",mh:"Іпотечний калькулятор",mPrice:"Ціна (зл)",mDown:"Перший внесок (%)",mYears:"Строк (роки)",mRate:"Відсоткова ставка (%)",mPer:"/ міс.",mLoan:"Сума кредиту",mInt:"відсотки загалом бл.",mNote:"Ставка приблизна – перевірте актуальну пропозицію банку. Результат орієнтовний.",allD:"Уся Варшава",demo:"Демоверсія – оголошення, назва агенції та контакти є прикладами.",nav1:"Оголошення",nav2:"Комерційна",nav3:"Послуги",nav4:"Продати",nav5:"Команда",nav6:"Контакти",cta:"Безкоштовна оцінка",h1:"Нерухомість у Варшаві",lead:"Квартири, будинки та комерційні приміщення в усіх районах. Оберіть район на мапі або задайте критерії пошуку.",tab1:"Житлова",tab2:"Комерційна",buy:"Купівля",rent:"Оренда",type:"Тип нерухомості",dist:"Район",price:"Ціна до (зл)",area:"Площа від (м²)",rooms:"Кімнати",reset:"Очистити фільтри",maph:"Мапа районів",mapp:"Натисніть на район, щоб побачити лише його оголошення. Число – оголошення в нашій базі.",e1:"Ексклюзивні пропозиції",e1s:"Лише в нас",e2:"Завершені угоди",e2s:"Останні транзакції",e3:"Продайте з нами",e3s:"Оцінка за 24 години",e4:"Комерційна нерухомість",e4s:"Офіси, магазини, склади",sort:"Сортувати",s1:"Найновіші",s2:"Ціна за зростанням",s3:"Ціна за спаданням",s4:"Ціна за м²",svh:"Послуги",sv1:"Посередництво",sv1p:"Продаж і оренда від оцінки до нотаріального акту.",sv2:"Кредитне консультування",sv2p:"Порівняння пропозицій банків і допомога з документами.",sv3:"Управління орендою",sv3p:"Підбір орендаря, договори, розрахунки за комунальні послуги, приймання житла.",sv4:"Хоум-стейджинг",sv4p:"Підготовка інтер'єру та фотосесія перед публікацією оголошення.",sv5:"Для забудовників",sv5p:"Продаж квартир у новобудовах і супровід клієнтів на етапі будівництва.",sv6:"Комерційна нерухомість",sv6p:"Офіси, торгові приміщення, склади та інвестиційні ділянки.",soldh:"Нещодавно продано",sellh:"Хочете продати чи здати нерухомість?",sellp:"Оцінимо її за угодами у вашому районі, підготуємо фото й опис і покажемо покупцям з нашої бази.",st1:"Безкоштовна оцінка та розмова про ваші очікування",st2:"Хоум-стейджинг, фотосесія та план квартири",st3:"Публікація на порталах і покази з агентом",st4:"Переговори, договір і супровід у нотаріуса",valh:"Замовити безкоштовну оцінку",aream:"Площа (м²)",addr:"Адреса або район",name:"Ім'я",tel:"Телефон",valb:"Замовити оцінку",valok:"Дякуємо. Агент зателефонує протягом одного робочого дня.",teamh:"Команда",teamp:"Кожен агент веде оголошення у своїх районах, тож ви говорите з людиною, яка знає місцевість.",nwh:"Нові оголошення на e-mail",nwp:"Раз на тиждень надсилаємо оголошення з обраних районів.",nwb:"Підписатися",nwc:"Я погоджуюся отримувати комерційну інформацію електронною поштою. Згоду можу відкликати будь-коли. Деталі в політиці конфіденційності.",nwok:"Підписку оформлено. Перший лист прийде найближчого понеділка.",hours:"пн–пт 9:00–18:00, сб 10:00–14:00",lic:"Ліцензія",licp:"Страхування відповідальності посередника з нерухомості",book:"Записатися на перегляд",dok:"Повідомлення надіслано. Агент зателефонує, щоб узгодити час.",
- sale:"Продаж",forrent:"Оренда",all:"Уся Варшава",show:"Показати оголошення",none:"Немає оголошень за цими критеріями.",noneh:"Збільште бюджет, оберіть інший район або очистіть фільтри.",perm:"/ міс.",any:"Будь-яка",rr:["кімната","кімнати","кімнат"],yr:"рік",exc:"Ексклюзив",sold:"Продано",days:"днів",agent:"Агент",msg:"Добрий день, прошу зв'язатися щодо оголошення",p:{area:"Площа",rooms:"Кімнати",floor:"Поверх",year:"Рік будівництва",tx:"Угода",no:"Номер оголошення"},types:{mieszkanie:"Квартира",dom:"Будинок",dzialka:"Ділянка",biuro:"Офіс",lokal:"Торгове приміщення",magazyn:"Склад"}}
-};
-const PL={chipAll:"Wszystkie",chipFam:"3+ pokoje",chipBudS:"Do 1,2 mln zł",chipBudR:"Do 6 000 zł / mies.",cmpAdd:"+ Porównaj",cmpIn:"W porównaniu",cmpOpen:"Porównaj",cmpClear:"Wyczyść",cmpTitle:"Porównanie ofert",cmpNeed:"Wybierz co najmniej 2 oferty, aby zobaczyć tabelę.",cmpMax:"Można porównać maksymalnie 3 oferty.",rPrice:"Cena",rPsm:"Cena za m²",rArea:"Powierzchnia",rRooms:"Pokoje",rYear:"Rok budowy",rDist:"Dzielnica",rMonthly:"Rata (20%, 25 lat, 7%)",mh:"Kalkulator kredytu",mPrice:"Cena (zł)",mDown:"Wkład własny (%)",mYears:"Okres (lata)",mRate:"Oprocentowanie (%)",mPer:"/ mies.",mLoan:"Kwota kredytu",mInt:"odsetki łącznie ok.",mNote:"Oprocentowanie przykładowe – sprawdź aktualną ofertę banku. Wynik jest orientacyjny.",allD:"Cała Warszawa",sale:"Na sprzedaż",forrent:"Do wynajęcia",all:"Cała Warszawa",show:"Pokaż oferty",none:"Brak ofert dla tych kryteriów.",noneh:"Zwiększ budżet, wybierz inną dzielnicę albo wyczyść filtry.",perm:"/ mies.",any:"Wszystkie",rr:["pokój","pokoje","pokoi"],yr:"rok",exc:"Na wyłączność",sold:"Sprzedane",days:"dni",agent:"Agent",msg:"Dzień dobry, proszę o kontakt w sprawie oferty",p:{area:"Powierzchnia",rooms:"Pokoje",floor:"Piętro",year:"Rok budowy",tx:"Transakcja",no:"Numer oferty"},types:{mieszkanie:"Mieszkanie",dom:"Dom",dzialka:"Działka",biuro:"Biuro",lokal:"Lokal usługowy",magazyn:"Magazyn"}};
-document.querySelectorAll("[data-i]").forEach(e=>T.pl[e.dataset.i]=e.textContent);
-Object.assign(T.pl,PL);
-let lang="pl";const t=k=>T[lang][k]??T.pl[k];
+    <footer id="kontakt">
+      <div class="wrap">
+        <div>
+          <h4>Wiślana Nieruchomości</h4>
+          <p>ul. Przykładowa 1, 00-001 Warszawa</p>
+          <p data-i18n="openingHours">pon.–pt. 9:00–18:00, sob. 10:00–14:00</p>
+        </div>
+        <div>
+          <h4 data-i18n="navContact">Kontakt</h4>
+          <p><a href="tel:+48220000000">22 000 00 00</a></p>
+          <p><a href="mailto:biuro@example.pl">biuro@example.pl</a></p>
+        </div>
+        <div>
+          <h4 data-i18n="navServices">Usługi</h4>
+          <p data-i18n="serviceBrokerage">Pośrednictwo</p>
+          <p data-i18n="serviceRental">Zarządzanie najmem</p>
+          <p data-i18n="serviceStaging">Home staging</p>
+        </div>
+        <div>
+          <h4 data-i18n="licenseTitle">Licencja</h4>
+          <p data-i18n="licenseText">Ubezpieczenie OC pośrednika w obrocie nieruchomościami</p>
+          <p class="credits">Zdjęcia: Pexels · Granice dzielnic: dane otwarte</p>
+        </div>
+      </div>
+    </footer>
 
-/* ---------- data ---------- */
-const DIST=[{"id": "ochota", "n": "Ochota", "d": "M188.6 282.6 L175.6 287.6 L174.7 287.6 L171.6 289.1 L165.6 291.1 L160.2 293.5 L159.2 294.0 L158.8 294.5 L157.8 294.4 L155.2 295.7 L152.7 297.5 L149.8 299.2 L149.1 298.3 L147.8 298.9 L145.1 299.8 L143.3 300.4 L140.1 301.4 L138.2 302.1 L138.2 302.7 L136.1 304.9 L134.8 307.0 L133.6 308.3 L133.1 308.6 L132.7 308.8 L130.6 309.3 L129.6 309.4 L126.8 309.5 L121.4 309.1 L120.4 309.2 L117.3 311.0 L113.3 313.6 L108.5 314.1 L107.8 314.4 L107.1 314.7 L106.4 315.0 L106.3 315.1 L106.6 315.7 L107.1 315.9 L107.6 316.0 L108.4 316.5 L109.4 317.2 L110.6 318.2 L111.7 319.3 L112.0 319.6 L112.4 320.2 L113.4 321.7 L117.9 328.8 L118.9 330.1 L120.7 332.7 L121.6 333.8 L122.5 334.6 L123.7 335.2 L144.3 342.9 L165.3 351.1 L167.1 342.5 L172.4 317.2 L184.8 319.5 L195.1 316.5 L192.9 304.5 L192.7 303.7 L192.4 292.3 L188.9 283.3 L188.6 282.6Z", "x": 157.5, "y": 316.4}, {"id": "rembertow", "n": "Rembertów", "d": "M344.6 261.2 L345.5 260.4 L345.9 260.2 L346.6 259.0 L348.5 256.6 L350.6 254.0 L351.5 253.2 L353.0 253.1 L355.8 261.2 L369.5 256.7 L372.2 255.6 L373.3 255.6 L379.5 253.5 L380.2 255.1 L381.3 254.8 L381.8 256.3 L393.5 252.6 L397.2 249.4 L397.7 249.2 L402.8 248.2 L406.1 247.1 L406.8 245.9 L406.2 244.3 L405.5 242.4 L404.9 240.9 L406.0 240.5 L408.7 239.5 L408.8 239.5 L409.5 239.2 L409.7 236.4 L411.8 235.6 L413.5 240.5 L414.7 240.0 L413.8 227.9 L400.6 227.0 L403.0 225.5 L404.2 224.5 L405.1 223.5 L405.9 222.0 L406.3 220.9 L406.6 219.6 L407.3 209.7 L407.1 208.5 L406.9 207.3 L406.5 206.3 L405.9 205.3 L404.9 204.0 L401.4 201.1 L398.6 198.7 L397.5 197.6 L396.4 196.3 L395.7 195.4 L391.4 189.3 L390.1 187.5 L390.9 186.7 L391.5 178.6 L392.4 168.8 L392.0 168.5 L392.3 164.8 L388.5 160.4 L384.7 161.5 L381.7 158.1 L381.0 159.2 L382.2 163.3 L381.3 165.1 L379.8 169.0 L379.2 170.5 L379.0 171.1 L377.3 172.7 L372.6 174.6 L370.6 176.6 L367.9 178.7 L366.8 180.5 L364.5 183.0 L355.9 184.5 L334.5 188.7 L333.4 189.0 L315.3 192.5 L317.3 199.5 L316.2 200.1 L316.6 203.9 L315.1 204.4 L318.5 221.1 L323.4 221.5 L323.4 225.7 L323.2 226.3 L323.1 226.8 L325.6 229.6 L328.5 233.1 L332.0 235.3 L332.2 236.6 L332.6 237.3 L333.1 238.0 L333.7 238.7 L334.8 240.2 L336.8 242.8 L338.4 245.0 L340.2 247.2 L342.2 249.8 L343.3 251.2 L344.5 252.7 L344.8 253.7 L343.9 255.3 L343.6 255.9 L342.2 257.6 L342.0 257.9 L342.9 258.7 L342.6 259.6 L343.7 260.4 L344.6 261.2Z", "x": 365.7, "y": 216.6}, {"id": "bemowo", "n": "Bemowo", "d": "M35.5 304.8 L35.5 305.0 L35.5 305.2 L35.5 305.2 L35.5 305.3 L35.1 307.6 L34.1 307.5 L33.5 311.6 L33.1 315.5 L33.0 317.0 L32.0 317.0 L32.1 318.1 L32.9 320.0 L39.9 319.0 L41.8 319.1 L41.8 319.6 L44.4 319.7 L45.0 318.9 L45.8 318.4 L49.7 317.1 L52.9 316.2 L67.3 313.2 L84.4 309.9 L84.6 309.0 L85.1 308.9 L86.1 303.7 L86.3 303.7 L86.3 303.5 L90.0 302.7 L91.4 302.4 L92.1 302.1 L93.0 301.6 L94.5 300.3 L95.0 299.8 L95.6 299.1 L95.9 298.5 L96.3 297.7 L96.6 297.1 L96.7 296.3 L96.8 295.6 L96.9 295.2 L96.8 294.7 L96.8 294.6 L96.8 293.9 L96.7 293.9 L96.5 293.5 L95.8 291.2 L95.1 288.5 L94.9 287.9 L94.5 286.8 L94.0 285.3 L93.6 284.2 L93.3 283.1 L93.1 281.9 L93.1 281.1 L93.1 280.4 L93.2 280.0 L93.2 280.0 L93.3 279.3 L93.1 279.4 L93.5 277.2 L95.0 269.1 L97.0 258.9 L97.2 258.8 L97.3 258.7 L97.4 257.9 L97.3 257.1 L97.2 257.0 L97.4 256.8 L97.5 256.8 L98.0 254.8 L98.9 252.9 L99.6 251.8 L100.4 250.9 L113.1 239.5 L115.3 238.6 L118.5 235.8 L121.2 232.9 L124.4 227.3 L123.9 226.1 L127.3 221.2 L129.3 217.8 L130.9 217.5 L131.5 216.9 L127.6 214.4 L124.0 212.9 L119.4 210.8 L119.0 211.4 L118.0 210.7 L117.1 208.3 L114.1 206.7 L110.6 205.5 L104.2 203.5 L97.8 201.2 L91.1 199.1 L87.3 197.7 L86.6 197.1 L69.4 190.4 L60.1 187.1 L59.1 186.4 L56.1 183.2 L55.3 181.9 L54.6 180.4 L53.3 181.3 L50.9 180.5 L50.2 182.1 L49.5 183.0 L48.9 183.2 L48.5 183.2 L45.1 182.2 L43.9 194.6 L43.4 198.6 L42.4 208.2 L42.3 209.9 L42.2 210.3 L38.4 216.3 L37.7 216.9 L37.9 217.6 L37.6 218.1 L35.7 221.1 L28.6 232.5 L24.6 239.1 L24.3 239.9 L26.7 240.4 L27.8 240.7 L28.2 240.8 L29.1 241.1 L31.0 241.1 L34.5 241.2 L35.1 241.3 L36.3 241.7 L37.2 242.0 L38.8 242.5 L40.2 242.9 L41.2 243.1 L42.3 243.3 L43.7 243.7 L44.9 243.9 L46.1 244.2 L47.9 244.9 L48.1 245.0 L48.4 245.2 L49.3 243.5 L49.7 243.8 L49.7 245.2 L52.8 245.3 L56.6 245.7 L57.0 247.2 L57.1 249.0 L57.3 249.7 L58.1 250.5 L59.4 251.4 L60.2 251.8 L60.2 252.6 L60.1 253.0 L60.0 254.6 L59.3 259.7 L55.1 274.9 L52.4 274.7 L46.0 274.8 L44.6 274.9 L44.2 274.9 L43.4 274.9 L43.2 275.2 L41.3 277.0 L35.5 280.6 L35.3 280.9 L35.1 281.1 L35.1 281.4 L35.0 281.7 L35.1 287.0 L35.0 287.3 L34.9 287.3 L34.9 287.3 L35.0 287.6 L35.3 287.9 L35.5 288.1 L35.6 288.2 L35.9 288.4 L36.2 288.6 L36.7 288.7 L38.1 289.0 L37.3 304.8 L35.5 304.8Z", "x": 72.3, "y": 247.9}, {"id": "bialoleka", "n": "Białołęka", "d": "M182.3 167.3 L184.2 166.0 L183.2 164.6 L183.3 164.1 L183.4 163.7 L183.3 163.2 L185.3 161.4 L185.4 158.7 L184.8 157.9 L185.7 156.6 L185.5 156.2 L185.8 155.9 L187.5 155.7 L188.9 157.8 L189.4 158.1 L190.2 159.5 L192.0 158.2 L192.4 158.9 L193.0 158.9 L193.4 158.8 L194.0 158.6 L198.3 156.3 L198.4 156.4 L199.3 155.8 L200.6 155.1 L201.1 154.8 L201.5 154.4 L201.9 153.7 L202.2 153.1 L202.4 152.7 L202.4 152.5 L201.8 151.0 L202.4 150.7 L202.6 149.2 L202.3 147.5 L204.2 146.7 L204.7 147.7 L205.9 149.2 L207.2 148.6 L208.2 150.6 L211.6 149.0 L214.6 146.9 L214.1 145.6 L215.1 144.9 L215.8 146.1 L224.4 143.0 L224.8 142.8 L225.8 142.4 L226.4 142.2 L227.6 141.6 L230.3 140.7 L231.7 140.2 L233.3 139.6 L234.9 138.9 L235.5 138.6 L235.7 138.7 L236.1 138.5 L236.5 138.3 L236.7 138.2 L236.9 138.1 L237.2 138.0 L237.4 137.9 L239.4 137.1 L240.6 136.6 L241.7 136.1 L243.4 135.4 L245.1 134.6 L246.7 133.7 L247.6 133.3 L248.2 133.1 L248.6 133.0 L248.7 133.1 L255.1 130.4 L259.0 129.0 L259.9 126.5 L260.8 126.3 L261.1 128.2 L265.3 127.4 L268.5 127.3 L286.4 127.5 L284.6 120.0 L283.4 115.3 L282.0 110.3 L281.5 108.1 L280.5 104.0 L279.5 99.9 L284.6 98.6 L293.5 96.4 L292.7 93.2 L292.2 91.0 L291.4 87.7 L289.6 81.6 L289.4 80.4 L291.4 79.8 L291.1 78.7 L290.1 78.9 L288.7 75.0 L288.1 70.1 L287.0 70.0 L285.3 70.2 L283.4 58.8 L289.0 58.2 L284.0 37.5 L280.6 38.4 L277.6 27.6 L278.7 27.2 L274.8 11.7 L265.6 14.2 L263.0 14.9 L260.1 14.9 L259.0 20.8 L251.2 19.7 L245.5 22.5 L244.8 18.7 L239.6 18.0 L235.4 20.1 L223.4 22.6 L220.4 17.2 L219.6 15.9 L217.1 19.3 L216.5 24.1 L215.7 25.9 L214.7 30.9 L212.5 32.2 L211.5 31.8 L203.1 33.6 L202.7 32.0 L198.6 32.1 L197.3 31.4 L196.7 29.3 L196.7 25.6 L196.6 25.6 L193.5 17.9 L192.0 18.4 L190.6 18.8 L189.3 18.9 L186.8 19.5 L186.1 19.7 L185.6 20.3 L185.1 20.7 L183.2 21.4 L182.4 21.8 L180.9 22.2 L180.4 22.3 L177.2 20.5 L165.1 25.9 L160.7 27.9 L152.5 27.9 L152.0 26.2 L146.4 10.0 L132.2 10.6 L131.4 10.8 L131.1 11.0 L131.0 11.1 L130.7 11.7 L130.4 13.2 L129.9 13.3 L129.3 13.2 L128.3 13.3 L127.7 13.4 L127.0 13.4 L125.0 13.3 L121.1 12.8 L121.4 13.8 L120.0 14.2 L119.6 13.5 L116.4 18.5 L115.2 21.0 L114.4 22.4 L110.3 20.1 L109.9 20.0 L109.4 19.6 L110.3 21.4 L114.3 29.1 L113.9 29.3 L113.5 29.5 L110.4 28.0 L110.0 27.7 L109.4 27.3 L109.3 27.2 L108.1 26.3 L107.0 27.5 L106.8 27.4 L105.3 28.9 L105.0 29.3 L104.5 29.9 L103.5 28.9 L102.5 27.9 L101.4 27.4 L100.4 26.9 L99.6 26.7 L99.0 26.6 L96.3 26.7 L95.0 31.6 L85.6 37.5 L82.4 39.5 L87.3 46.6 L91.5 51.9 L93.2 54.1 L95.4 57.7 L97.4 64.0 L97.4 66.8 L97.9 69.6 L98.3 72.4 L98.2 75.3 L97.5 85.4 L97.4 88.1 L97.6 90.8 L98.3 94.5 L99.3 97.7 L100.7 101.1 L102.7 104.5 L104.6 107.2 L106.5 109.2 L109.0 111.5 L112.1 113.9 L115.0 115.6 L117.8 117.0 L120.2 118.6 L122.1 120.0 L124.2 121.9 L126.8 124.7 L128.8 127.5 L130.2 129.9 L131.9 133.6 L132.6 134.8 L133.6 136.4 L134.4 137.6 L136.3 139.5 L139.6 142.4 L142.2 145.7 L147.1 148.7 L151.7 150.9 L155.8 152.2 L161.9 153.8 L165.5 155.1 L169.4 157.0 L172.4 158.8 L176.3 161.2 L179.1 163.7 L180.6 165.2 L182.3 167.3Z", "x": 191.5, "y": 90.5}, {"id": "wesola", "n": "Wesoła", "d": "M498.8 317.6 L497.4 315.3 L489.9 302.1 L486.5 295.9 L485.6 294.3 L485.4 294.0 L485.2 293.5 L485.4 293.3 L484.1 293.3 L484.2 293.0 L484.2 292.8 L485.3 275.1 L490.0 268.6 L490.5 261.9 L489.4 262.0 L487.3 263.0 L483.3 266.0 L479.3 267.1 L477.4 267.0 L472.2 266.7 L470.4 249.6 L489.2 248.2 L490.3 233.8 L487.7 233.6 L485.3 215.2 L413.8 227.9 L414.7 240.0 L413.5 240.5 L411.8 235.6 L409.7 236.4 L409.5 239.2 L408.8 239.5 L408.7 239.5 L406.0 240.5 L404.9 240.9 L405.5 242.4 L406.2 244.3 L406.8 245.9 L406.1 247.1 L402.8 248.2 L397.7 249.2 L397.2 249.4 L402.6 256.1 L406.2 259.9 L411.3 263.3 L416.2 266.5 L421.6 270.0 L422.8 270.2 L426.3 269.6 L431.3 271.4 L433.7 272.7 L439.4 278.8 L433.9 283.5 L433.6 290.6 L433.5 293.1 L433.9 297.1 L433.0 297.4 L439.7 309.4 L441.0 309.3 L443.4 313.5 L442.6 319.2 L444.1 321.1 L447.1 327.0 L445.0 328.0 L444.8 330.4 L444.4 331.6 L443.7 333.2 L444.0 333.4 L444.7 335.2 L443.9 335.9 L444.5 337.2 L444.6 342.2 L471.4 343.0 L471.4 343.7 L473.1 345.3 L476.4 340.4 L476.5 338.6 L479.0 336.7 L479.7 335.6 L485.9 332.4 L483.1 329.0 L482.7 325.6 L483.7 323.7 L485.5 322.2 L487.4 320.8 L489.7 318.9 L492.9 318.6 L496.5 318.0 L498.1 318.1 L498.8 317.6Z", "x": 455.3, "y": 274.0}, {"id": "bielany", "n": "Bielany", "d": "M40.3 154.2 L39.4 167.1 L38.7 180.7 L45.1 182.2 L48.5 183.2 L48.9 183.2 L49.5 183.0 L50.2 182.1 L50.9 180.5 L53.3 181.3 L54.6 180.4 L55.3 181.9 L56.1 183.2 L59.1 186.4 L60.1 187.1 L69.4 190.4 L86.6 197.1 L87.3 197.7 L91.1 199.1 L97.8 201.2 L104.2 203.5 L110.6 205.5 L114.1 206.7 L117.1 208.3 L118.0 210.7 L119.0 211.4 L119.4 210.8 L124.0 212.9 L127.6 214.4 L131.5 216.9 L132.6 215.8 L133.9 213.7 L136.3 206.9 L136.4 206.2 L137.5 204.2 L139.3 202.7 L142.8 198.2 L144.1 194.8 L144.4 193.7 L145.0 193.0 L145.5 193.4 L146.4 192.4 L147.4 193.0 L151.1 190.4 L154.0 187.7 L158.9 183.6 L159.1 182.9 L169.1 175.0 L169.4 174.7 L169.6 174.4 L169.6 174.2 L169.8 172.0 L169.8 171.5 L169.5 170.5 L170.8 169.1 L171.9 169.7 L173.1 170.2 L174.4 170.9 L175.5 172.3 L179.3 169.4 L182.3 167.3 L180.6 165.2 L179.1 163.7 L176.3 161.2 L172.4 158.8 L169.4 157.0 L165.5 155.1 L161.9 153.8 L155.8 152.2 L151.7 150.9 L147.1 148.7 L142.2 145.7 L139.6 142.4 L136.3 139.5 L134.4 137.6 L133.6 136.4 L132.6 134.8 L131.9 133.6 L130.2 129.9 L128.8 127.5 L126.8 124.7 L124.2 121.9 L122.1 120.0 L120.2 118.6 L117.8 117.0 L115.0 115.6 L112.1 113.9 L109.0 111.5 L106.5 109.2 L104.6 107.2 L102.7 104.5 L100.7 101.1 L99.3 97.7 L98.3 94.5 L97.6 90.8 L97.4 88.1 L97.5 85.4 L94.5 90.6 L94.2 93.8 L94.1 95.2 L94.0 95.3 L93.9 96.4 L83.2 100.1 L80.2 95.7 L79.8 96.0 L78.3 98.5 L76.8 99.4 L76.8 99.3 L76.0 99.6 L75.8 98.5 L75.5 97.2 L71.1 98.9 L67.1 99.4 L64.9 100.0 L62.9 100.4 L61.9 100.9 L61.6 101.2 L59.3 105.2 L57.4 108.3 L56.7 110.7 L56.1 112.3 L55.8 113.5 L55.5 114.5 L55.4 115.0 L55.3 115.3 L55.3 115.5 L55.4 115.9 L55.4 116.0 L55.4 116.1 L54.1 116.7 L53.8 116.9 L52.0 116.9 L43.5 115.7 L39.4 113.7 L39.2 115.5 L42.9 119.9 L44.8 124.8 L43.9 126.3 L42.2 133.1 L39.2 145.2 L39.6 146.7 L39.5 148.0 L39.4 149.2 L39.8 151.5 L40.4 153.8 L40.3 154.2Z", "x": 98.9, "y": 155.8}, {"id": "mokotow", "n": "Mokotów", "d": "M223.6 323.9 L223.3 324.0 L222.8 324.0 L222.4 323.9 L221.8 323.8 L221.3 323.5 L220.9 323.2 L217.7 319.2 L217.4 318.7 L217.2 318.2 L216.9 317.5 L216.4 315.8 L216.3 315.4 L216.0 315.0 L213.0 311.7 L212.3 312.1 L211.5 311.3 L208.5 312.3 L207.4 313.0 L206.6 313.3 L205.7 313.5 L198.2 315.8 L196.1 316.3 L195.1 316.5 L184.8 319.5 L172.4 317.2 L167.1 342.5 L165.3 351.1 L166.6 351.6 L167.8 352.5 L168.5 353.3 L169.9 355.4 L170.2 356.0 L170.5 357.0 L170.7 358.3 L170.7 359.6 L170.8 362.2 L170.9 365.4 L171.0 373.1 L171.0 373.3 L171.0 375.4 L171.0 393.4 L172.1 394.5 L172.8 392.8 L182.8 396.6 L183.9 396.7 L191.0 399.4 L196.3 401.4 L197.1 399.8 L198.1 400.7 L200.3 401.6 L201.1 404.4 L205.5 404.4 L205.6 405.8 L206.7 405.8 L206.8 406.0 L208.5 406.9 L210.3 403.2 L210.0 401.9 L211.4 402.3 L212.3 402.5 L215.7 402.5 L215.8 401.9 L217.0 400.8 L217.4 400.4 L217.4 400.2 L219.6 400.2 L220.1 400.4 L220.8 400.6 L222.4 402.0 L223.3 401.9 L229.3 399.3 L231.4 398.1 L233.1 396.6 L234.3 395.0 L234.6 394.2 L237.1 391.0 L238.1 389.1 L238.3 388.1 L238.4 386.0 L240.7 386.9 L243.7 389.5 L247.7 393.0 L250.9 396.8 L251.4 396.7 L251.8 396.7 L253.0 396.5 L254.9 396.2 L255.8 396.1 L256.9 395.8 L257.9 395.3 L258.3 395.3 L260.4 395.2 L262.5 395.5 L264.3 396.0 L265.0 396.2 L265.6 396.2 L267.7 396.3 L268.4 395.2 L265.7 391.1 L263.3 387.9 L263.2 387.7 L264.3 387.0 L265.5 386.3 L265.0 385.3 L264.6 384.8 L264.7 384.7 L264.9 384.6 L265.1 385.2 L267.6 383.9 L268.8 383.2 L269.5 382.6 L269.9 382.1 L270.3 381.2 L271.2 380.8 L272.7 379.4 L273.3 378.6 L273.5 377.6 L283.9 367.4 L293.4 373.8 L293.9 375.1 L300.0 374.4 L299.6 372.8 L299.4 371.6 L299.5 370.8 L300.6 365.7 L301.8 364.6 L303.5 364.3 L304.8 363.3 L305.5 361.9 L306.1 358.9 L305.9 357.8 L305.6 356.7 L305.5 356.0 L305.8 354.8 L306.4 354.0 L307.9 352.9 L309.1 352.5 L310.0 351.8 L310.6 350.5 L311.6 349.4 L312.4 348.7 L311.7 343.8 L311.5 341.7 L311.6 334.3 L310.9 329.3 L310.1 326.4 L309.0 322.9 L306.9 318.4 L305.0 315.4 L300.6 310.1 L297.5 307.4 L297.4 307.4 L294.5 305.5 L291.5 303.9 L288.5 302.7 L285.3 301.8 L282.7 301.3 L280.0 301.0 L276.6 300.8 L273.5 301.0 L270.4 301.2 L266.6 300.9 L262.5 300.4 L259.9 304.9 L259.7 305.0 L251.2 307.3 L251.5 308.6 L245.7 310.1 L245.3 308.6 L242.1 309.5 L243.2 315.1 L240.5 317.4 L240.4 318.1 L240.3 318.2 L240.2 318.3 L240.0 318.4 L236.9 318.5 L234.1 318.5 L230.1 318.6 L229.9 318.8 L228.4 323.9 L225.9 323.6 L225.4 323.6 L224.3 323.8 L223.6 323.9Z", "x": 236.7, "y": 351.3}, {"id": "pragapd", "n": "Praga-Płd.", "d": "M297.5 307.4 L302.1 303.1 L302.4 301.9 L303.0 301.2 L303.4 301.4 L310.3 294.2 L320.3 283.5 L329.2 274.1 L335.4 274.0 L337.3 273.4 L338.6 272.4 L339.1 271.8 L339.2 271.1 L339.3 270.2 L339.9 269.3 L339.8 269.1 L344.6 261.2 L343.7 260.4 L342.6 259.6 L342.9 258.7 L342.0 257.9 L342.2 257.6 L343.6 255.9 L343.9 255.3 L344.8 253.7 L344.5 252.7 L343.3 251.2 L342.2 249.8 L340.2 247.2 L338.4 245.0 L336.8 242.8 L334.8 240.2 L333.7 238.7 L333.1 238.0 L332.6 237.3 L332.2 236.6 L332.0 235.3 L328.5 233.1 L325.6 229.6 L323.1 226.8 L323.2 226.3 L323.4 225.7 L323.4 221.5 L318.5 221.1 L311.1 220.7 L305.0 220.4 L294.4 219.7 L292.0 219.6 L289.8 219.7 L281.3 220.9 L278.1 221.6 L277.2 221.8 L277.2 222.1 L276.9 222.2 L275.2 222.4 L274.1 223.2 L273.8 223.3 L273.3 223.4 L273.2 223.3 L272.7 223.5 L271.7 223.6 L270.8 223.8 L270.5 223.8 L270.3 223.8 L270.0 223.8 L269.7 224.0 L269.0 224.1 L268.0 224.3 L267.6 224.4 L266.9 224.5 L266.4 224.6 L266.2 224.7 L265.5 224.9 L265.0 225.1 L264.5 225.4 L264.0 225.9 L263.6 226.3 L263.3 226.8 L263.0 227.1 L262.8 227.4 L262.4 227.8 L262.1 228.1 L262.1 228.3 L262.0 228.3 L261.4 228.7 L260.9 229.0 L260.3 229.4 L259.7 229.7 L258.6 230.5 L257.2 231.3 L256.9 231.5 L256.2 231.8 L255.7 232.1 L255.0 232.6 L253.6 233.6 L252.5 234.3 L252.4 234.2 L252.3 234.2 L252.3 234.3 L252.2 234.3 L250.1 235.1 L249.7 235.3 L249.7 235.4 L247.3 236.6 L244.9 238.2 L244.7 238.4 L244.7 238.3 L244.5 238.4 L244.6 238.4 L244.0 238.8 L243.7 239.0 L242.2 240.0 L241.3 240.6 L240.9 241.0 L240.7 241.3 L240.5 241.4 L240.3 241.7 L240.3 241.8 L240.3 241.9 L240.1 242.1 L239.9 242.4 L239.7 242.7 L239.5 242.6 L239.2 243.2 L238.9 243.9 L239.1 244.0 L239.1 244.3 L239.0 244.7 L238.7 244.7 L238.6 245.8 L238.6 247.0 L238.6 247.3 L238.5 247.3 L238.6 247.6 L238.6 248.5 L238.5 248.5 L238.5 250.6 L238.5 253.1 L238.9 253.3 L238.8 253.6 L238.4 253.5 L237.9 254.8 L237.3 255.9 L236.5 256.8 L235.5 257.7 L235.6 258.2 L235.1 258.5 L235.0 258.4 L230.7 262.1 L232.7 264.9 L234.6 267.7 L237.2 272.1 L239.7 276.7 L242.2 281.9 L243.6 284.4 L245.1 287.0 L245.6 287.8 L246.3 288.7 L247.3 290.2 L249.0 292.2 L250.8 293.9 L253.2 295.9 L256.4 297.9 L259.4 299.3 L262.5 300.4 L266.6 300.9 L270.4 301.2 L273.5 301.0 L276.6 300.8 L280.0 301.0 L282.7 301.3 L285.3 301.8 L288.5 302.7 L291.5 303.9 L294.5 305.5 L297.4 307.4 L297.5 307.4Z", "x": 287.6, "y": 260.5}, {"id": "pragapn", "n": "Praga-Płn.", "d": "M202.4 152.7 L202.2 153.1 L201.9 153.7 L201.5 154.4 L201.1 154.8 L200.6 155.1 L199.3 155.8 L198.4 156.4 L198.3 156.3 L194.0 158.6 L193.4 158.8 L193.0 158.9 L192.4 158.9 L192.0 158.2 L190.2 159.5 L189.4 158.1 L188.9 157.8 L187.5 155.7 L185.8 155.9 L185.5 156.2 L185.7 156.6 L184.8 157.9 L185.4 158.7 L185.3 161.4 L183.3 163.2 L183.4 163.7 L183.3 164.1 L183.2 164.6 L184.2 166.0 L182.3 167.3 L183.7 168.9 L184.9 170.7 L186.2 172.7 L187.2 174.5 L188.0 176.1 L188.6 177.4 L189.1 178.7 L189.8 180.5 L190.5 182.8 L191.0 184.8 L191.4 186.9 L191.7 188.6 L191.9 190.4 L192.0 192.2 L192.1 195.4 L192.2 197.8 L192.4 199.4 L192.7 201.1 L192.9 202.7 L193.2 204.3 L193.6 206.0 L194.3 208.5 L195.0 210.9 L196.0 213.8 L197.0 216.1 L198.0 218.1 L199.1 220.3 L203.4 228.0 L205.5 231.7 L206.3 233.1 L207.6 235.3 L208.9 237.6 L210.2 239.8 L211.8 242.1 L212.9 243.5 L214.4 245.2 L215.1 246.0 L216.9 247.5 L219.2 249.6 L221.7 251.9 L224.0 254.3 L226.0 256.4 L227.8 258.4 L229.3 260.2 L230.7 262.1 L235.0 258.4 L235.1 258.5 L235.6 258.2 L235.5 257.7 L236.5 256.8 L237.3 255.9 L237.9 254.8 L238.4 253.5 L238.8 253.6 L238.9 253.3 L238.5 253.1 L238.5 250.6 L238.5 248.5 L238.6 248.5 L238.6 247.6 L238.5 247.3 L238.6 247.3 L238.6 247.0 L238.6 245.8 L238.7 244.7 L239.0 244.7 L239.1 244.3 L239.1 244.0 L238.9 243.9 L239.2 243.2 L239.5 242.6 L239.7 242.7 L239.9 242.4 L240.1 242.1 L240.3 241.9 L240.3 241.8 L240.3 241.7 L240.5 241.4 L240.7 241.3 L240.9 241.0 L241.3 240.6 L242.2 240.0 L243.7 239.0 L244.0 238.8 L244.6 238.4 L244.5 238.4 L244.7 238.3 L244.7 238.4 L244.9 238.2 L247.3 236.6 L249.7 235.4 L249.7 235.3 L250.1 235.1 L252.2 234.3 L252.3 234.3 L252.3 234.2 L252.4 234.2 L252.5 234.3 L253.6 233.6 L255.0 232.6 L255.7 232.1 L256.2 231.8 L256.9 231.5 L257.2 231.3 L258.6 230.5 L259.7 229.7 L260.3 229.4 L260.9 229.0 L261.4 228.7 L262.0 228.3 L262.1 228.3 L262.1 228.1 L262.4 227.8 L262.8 227.4 L263.0 227.1 L263.3 226.8 L263.6 226.3 L264.0 225.9 L264.5 225.4 L265.0 225.1 L265.5 224.9 L266.2 224.7 L266.4 224.6 L266.9 224.5 L267.6 224.4 L268.0 224.3 L269.0 224.1 L269.7 224.0 L270.0 223.8 L270.3 223.8 L270.5 223.8 L270.8 223.8 L271.7 223.6 L272.7 223.5 L273.2 223.3 L273.3 223.4 L273.8 223.3 L274.1 223.2 L275.2 222.4 L275.0 222.5 L274.3 222.3 L273.8 222.1 L271.1 221.1 L267.2 219.7 L263.4 218.0 L258.5 215.9 L258.4 215.8 L254.4 214.0 L254.0 213.8 L253.6 213.7 L253.0 214.0 L252.5 213.8 L252.0 213.6 L252.1 213.4 L250.6 212.7 L245.8 210.8 L241.1 208.5 L239.2 207.5 L237.5 206.9 L235.9 206.2 L233.0 205.0 L232.9 204.9 L232.8 204.9 L232.7 205.0 L232.7 205.0 L232.4 204.9 L232.4 204.8 L232.4 204.8 L232.3 204.7 L232.0 204.4 L231.9 204.5 L230.8 203.8 L230.4 203.7 L229.2 202.8 L228.1 201.9 L225.8 200.0 L224.9 199.5 L224.2 199.2 L223.6 199.0 L222.9 198.9 L220.7 198.4 L220.5 198.3 L219.6 197.9 L219.1 197.6 L218.5 197.0 L217.5 195.9 L216.3 193.6 L214.4 188.2 L212.0 182.0 L211.6 180.5 L211.5 179.4 L211.4 178.3 L211.5 176.7 L211.6 172.9 L211.5 171.6 L211.3 170.3 L211.5 169.9 L211.4 169.7 L211.1 169.6 L210.5 167.9 L209.5 166.2 L208.8 165.3 L206.9 163.2 L206.1 162.2 L205.4 161.3 L204.7 160.0 L204.2 158.7 L203.3 155.9 L203.5 155.9 L203.3 155.3 L203.2 154.6 L202.4 152.7Z", "x": 223.5, "y": 215.1}, {"id": "srodmiescie", "n": "Śródmieście", "d": "M230.7 262.1 L229.3 260.2 L227.8 258.4 L226.0 256.4 L224.0 254.3 L221.7 251.9 L219.2 249.6 L216.9 247.5 L215.1 246.0 L214.4 245.2 L212.9 243.5 L211.8 242.1 L210.2 239.8 L208.9 237.6 L207.6 235.3 L206.3 233.1 L205.5 231.7 L203.4 228.0 L199.1 220.3 L198.0 218.1 L194.7 220.0 L194.6 219.8 L193.8 220.2 L193.7 220.0 L193.6 220.0 L193.5 220.1 L193.2 220.7 L193.2 220.7 L192.3 221.1 L192.4 221.1 L191.6 221.5 L191.4 221.6 L191.0 221.7 L190.9 221.7 L189.8 222.0 L187.4 222.3 L186.9 222.2 L186.9 222.3 L186.4 222.3 L186.3 222.2 L185.8 221.7 L183.8 221.6 L183.8 221.8 L181.0 221.7 L180.9 221.7 L180.6 221.6 L180.4 221.7 L175.1 221.5 L175.1 221.4 L174.7 221.4 L174.0 221.4 L173.8 221.4 L173.7 221.4 L173.5 221.4 L173.5 221.3 L172.0 221.3 L170.8 221.2 L170.8 220.9 L169.5 220.9 L168.8 221.0 L168.1 221.1 L167.2 221.2 L166.3 221.3 L164.9 221.3 L164.2 221.6 L164.6 224.5 L164.9 226.4 L165.9 230.6 L166.1 231.0 L167.3 233.4 L168.1 234.8 L174.0 246.0 L179.2 255.7 L179.5 256.2 L181.1 259.4 L181.3 260.0 L181.6 260.6 L183.2 267.2 L183.4 267.9 L184.6 272.6 L186.8 277.8 L188.6 282.6 L188.9 283.3 L192.4 292.3 L192.7 303.7 L192.9 304.5 L195.1 316.5 L196.1 316.3 L198.2 315.8 L205.7 313.5 L206.6 313.3 L207.4 313.0 L208.5 312.3 L211.5 311.3 L212.3 312.1 L213.0 311.7 L216.0 315.0 L216.3 315.4 L216.4 315.8 L216.9 317.5 L217.2 318.2 L217.4 318.7 L217.7 319.2 L220.9 323.2 L221.3 323.5 L221.8 323.8 L222.4 323.9 L222.8 324.0 L223.3 324.0 L223.6 323.9 L224.3 323.8 L225.4 323.6 L225.9 323.6 L228.4 323.9 L229.9 318.8 L230.1 318.6 L234.1 318.5 L236.9 318.5 L240.0 318.4 L240.2 318.3 L240.3 318.2 L240.4 318.1 L240.5 317.4 L243.2 315.1 L242.1 309.5 L245.3 308.6 L245.7 310.1 L251.5 308.6 L251.2 307.3 L259.7 305.0 L259.9 304.9 L262.5 300.4 L259.4 299.3 L256.4 297.9 L253.2 295.9 L250.8 293.9 L249.0 292.2 L247.3 290.2 L246.3 288.7 L245.6 287.8 L245.1 287.0 L243.6 284.4 L242.2 281.9 L239.7 276.7 L237.2 272.1 L234.6 267.7 L232.7 264.9 L230.7 262.1Z", "x": 209.5, "y": 279.4}, {"id": "targowek", "n": "Targówek", "d": "M230.8 203.8 L231.9 204.5 L232.0 204.4 L232.3 204.7 L232.4 204.8 L232.4 204.8 L232.4 204.9 L232.7 205.0 L232.7 205.0 L232.8 204.9 L232.9 204.9 L233.0 205.0 L235.9 206.2 L237.5 206.9 L239.2 207.5 L241.1 208.5 L245.8 210.8 L250.6 212.7 L252.1 213.4 L252.0 213.6 L252.5 213.8 L253.0 214.0 L253.6 213.7 L254.0 213.8 L254.4 214.0 L258.4 215.8 L258.5 215.9 L263.4 218.0 L267.2 219.7 L271.1 221.1 L273.8 222.1 L274.3 222.3 L275.0 222.5 L275.2 222.4 L276.9 222.2 L277.2 222.1 L277.2 221.8 L278.1 221.6 L281.3 220.9 L289.8 219.7 L292.0 219.6 L294.4 219.7 L305.0 220.4 L311.1 220.7 L318.5 221.1 L315.1 204.4 L316.6 203.9 L316.2 200.1 L317.3 199.5 L315.3 192.5 L311.8 193.1 L306.1 172.4 L306.1 172.3 L304.5 168.8 L303.6 169.3 L300.8 169.3 L299.6 165.8 L300.0 165.6 L291.9 152.2 L291.1 151.4 L287.2 139.6 L286.4 137.1 L288.7 136.3 L286.4 127.5 L268.5 127.3 L265.3 127.4 L261.1 128.2 L260.8 126.3 L259.9 126.5 L259.0 129.0 L255.1 130.4 L248.7 133.1 L248.6 133.0 L248.2 133.1 L247.6 133.3 L246.7 133.7 L245.1 134.6 L243.4 135.4 L241.7 136.1 L240.6 136.6 L239.4 137.1 L237.4 137.9 L237.2 138.0 L236.9 138.1 L236.7 138.2 L236.5 138.3 L236.1 138.5 L235.7 138.7 L235.5 138.6 L234.9 138.9 L233.3 139.6 L231.7 140.2 L230.3 140.7 L227.6 141.6 L226.4 142.2 L225.8 142.4 L224.8 142.8 L224.4 143.0 L215.8 146.1 L215.1 144.9 L214.1 145.6 L214.6 146.9 L211.6 149.0 L208.2 150.6 L207.2 148.6 L205.9 149.2 L204.7 147.7 L204.2 146.7 L202.3 147.5 L202.6 149.2 L202.4 150.7 L201.8 151.0 L202.4 152.5 L202.4 152.7 L203.2 154.6 L203.3 155.3 L203.5 155.9 L203.3 155.9 L204.2 158.7 L204.7 160.0 L205.4 161.3 L206.1 162.2 L206.9 163.2 L208.8 165.3 L209.5 166.2 L210.5 167.9 L211.1 169.6 L211.4 169.7 L211.5 169.9 L211.3 170.3 L211.5 171.6 L211.6 172.9 L211.5 176.7 L211.4 178.3 L211.5 179.4 L211.6 180.5 L212.0 182.0 L214.4 188.2 L216.3 193.6 L217.5 195.9 L218.5 197.0 L219.1 197.6 L219.6 197.9 L220.5 198.3 L220.7 198.4 L222.9 198.9 L223.6 199.0 L224.2 199.2 L224.9 199.5 L225.8 200.0 L228.1 201.9 L229.2 202.8 L230.4 203.7 L230.8 203.8Z", "x": 262.5, "y": 176.4}, {"id": "ursus", "n": "Ursus", "d": "M10.3 337.8 L10.4 338.3 L10.5 338.6 L11.2 341.4 L11.6 342.6 L11.9 342.6 L11.9 342.6 L11.6 342.7 L12.5 346.5 L13.0 347.8 L13.5 349.0 L15.4 352.7 L16.0 354.2 L16.2 355.9 L16.1 358.4 L15.7 359.6 L15.2 360.7 L15.1 360.9 L15.2 361.2 L21.6 358.0 L21.9 358.2 L23.9 357.4 L28.4 355.2 L28.5 371.3 L30.8 371.1 L31.2 371.1 L32.6 371.3 L33.6 371.3 L34.9 371.6 L37.2 371.6 L37.6 371.6 L42.2 371.3 L43.5 371.2 L44.1 371.3 L45.1 371.3 L46.1 371.3 L50.5 371.2 L58.5 371.3 L64.9 371.3 L66.7 368.1 L67.3 368.0 L69.3 367.6 L69.5 367.6 L70.1 367.9 L70.2 368.1 L70.8 368.3 L70.8 368.3 L72.3 368.4 L72.3 368.2 L72.5 368.2 L78.4 367.3 L78.4 366.6 L78.5 365.9 L78.5 365.2 L78.6 364.8 L80.0 364.9 L80.5 364.9 L81.1 364.9 L84.1 364.8 L85.2 364.8 L87.3 359.0 L87.6 357.7 L88.4 355.5 L90.5 349.4 L86.4 351.4 L85.9 351.4 L83.3 349.5 L82.0 348.4 L80.0 345.6 L80.2 345.1 L77.3 343.5 L75.1 341.9 L73.0 341.1 L71.4 340.5 L70.3 339.8 L69.5 339.2 L68.4 338.2 L67.5 337.2 L67.8 333.9 L66.3 333.3 L65.1 332.8 L63.7 332.0 L59.8 329.4 L53.2 325.1 L45.1 319.8 L44.4 319.7 L41.8 319.6 L41.8 319.1 L39.9 319.0 L32.9 320.0 L32.5 320.0 L32.5 320.0 L31.7 320.2 L30.2 320.5 L26.8 321.1 L25.4 321.4 L25.5 321.6 L23.1 322.0 L23.1 321.9 L23.1 321.9 L21.2 322.2 L19.4 322.8 L18.4 323.1 L18.2 323.2 L17.6 323.4 L16.8 323.8 L16.1 324.2 L15.3 324.7 L14.7 325.3 L14.0 325.8 L13.4 326.5 L12.9 327.1 L12.3 327.8 L11.8 328.6 L11.5 329.3 L11.4 329.3 L11.9 329.3 L12.0 329.5 L11.3 329.6 L11.1 330.1 L10.8 330.8 L10.5 331.7 L10.4 332.7 L10.3 333.3 L10.2 333.7 L10.2 333.8 L10.0 335.3 L10.0 335.6 L10.0 335.8 L10.0 335.9 L10.1 336.7 L10.2 337.6 L10.6 337.7 L10.6 337.8 L10.3 337.8Z", "x": 46.2, "y": 347.0}, {"id": "wola", "n": "Wola", "d": "M188.6 282.6 L186.8 277.8 L184.6 272.6 L183.4 267.9 L183.2 267.2 L181.6 260.6 L181.3 260.0 L181.1 259.4 L179.5 256.2 L179.2 255.7 L174.0 246.0 L168.1 234.8 L167.3 233.4 L166.1 231.0 L165.9 230.6 L164.9 226.4 L164.6 224.5 L164.2 221.6 L162.4 222.4 L162.3 222.1 L162.3 222.2 L162.3 222.2 L155.3 226.2 L155.4 226.4 L154.2 227.1 L152.3 228.2 L151.6 228.7 L151.6 228.8 L151.2 229.0 L151.0 229.1 L150.7 228.8 L146.7 231.0 L145.8 231.6 L145.6 231.6 L144.5 231.4 L143.0 230.2 L143.0 230.2 L142.9 230.2 L142.8 230.2 L141.9 230.0 L141.4 229.9 L139.1 228.6 L137.4 228.7 L134.7 229.3 L132.8 229.7 L132.2 229.5 L129.0 229.2 L128.3 228.9 L127.5 228.5 L124.8 226.8 L124.4 227.3 L121.2 232.9 L118.5 235.8 L115.3 238.6 L113.1 239.5 L100.4 250.9 L99.6 251.8 L98.9 252.9 L98.0 254.8 L97.5 256.8 L97.4 256.8 L97.2 257.0 L97.3 257.1 L97.4 257.9 L97.3 258.7 L97.2 258.8 L97.0 258.9 L95.0 269.1 L93.5 277.2 L93.1 279.4 L93.3 279.3 L93.2 280.0 L93.2 280.0 L93.1 280.4 L93.1 281.1 L93.1 281.9 L93.3 283.1 L93.6 284.2 L94.0 285.3 L94.5 286.8 L94.9 287.9 L95.1 288.5 L95.8 291.2 L96.5 293.5 L96.7 293.9 L96.8 293.9 L96.8 294.6 L96.8 294.7 L96.9 295.2 L96.8 295.6 L96.7 296.3 L96.6 297.1 L96.3 297.7 L95.9 298.5 L95.6 299.1 L95.0 299.8 L94.5 300.3 L93.0 301.6 L92.1 302.1 L91.4 302.4 L90.0 302.7 L86.3 303.5 L86.3 303.7 L86.1 303.7 L85.1 308.9 L86.9 309.2 L89.4 308.9 L93.3 310.9 L96.0 310.5 L96.6 311.0 L96.7 311.2 L96.0 311.5 L95.4 312.0 L94.9 312.7 L94.5 313.7 L94.4 314.5 L94.5 315.4 L94.8 316.1 L95.4 316.9 L96.2 317.5 L97.3 317.9 L98.1 318.0 L98.1 318.8 L99.5 318.7 L100.6 318.2 L104.0 316.2 L106.0 315.2 L106.3 315.1 L106.4 315.0 L107.1 314.7 L107.8 314.4 L108.5 314.1 L113.3 313.6 L117.3 311.0 L120.4 309.2 L121.4 309.1 L126.8 309.5 L129.6 309.4 L130.6 309.3 L132.7 308.8 L133.1 308.6 L133.6 308.3 L134.8 307.0 L136.1 304.9 L138.2 302.7 L138.2 302.1 L140.1 301.4 L143.3 300.4 L145.1 299.8 L147.8 298.9 L149.1 298.3 L149.8 299.2 L152.7 297.5 L155.2 295.7 L157.8 294.4 L158.8 294.5 L159.2 294.0 L160.2 293.5 L165.6 291.1 L171.6 289.1 L174.7 287.6 L175.6 287.6 L188.6 282.6Z", "x": 135.5, "y": 270.1}, {"id": "ursynow", "n": "Ursynów", "d": "M162.5 474.5 L162.5 478.2 L166.0 485.3 L166.5 485.7 L173.7 485.8 L168.7 492.1 L170.4 497.6 L171.6 501.2 L171.4 501.5 L168.3 507.1 L167.5 508.8 L167.4 509.0 L167.4 509.1 L168.1 510.2 L168.4 510.5 L168.8 510.7 L170.9 511.3 L170.7 512.2 L170.7 512.5 L168.3 520.9 L171.7 521.9 L171.1 524.3 L176.8 525.8 L177.1 525.7 L177.1 525.3 L177.2 525.1 L178.9 525.1 L185.2 525.1 L186.0 525.1 L187.1 525.1 L188.5 525.1 L192.7 525.1 L196.0 525.0 L197.2 524.9 L197.6 525.0 L198.7 524.9 L200.2 524.9 L200.7 524.9 L201.1 524.9 L201.5 524.9 L202.7 524.9 L204.9 524.8 L208.7 524.7 L209.1 524.7 L209.0 520.1 L212.0 520.1 L216.0 520.0 L229.1 519.8 L229.4 519.4 L228.7 518.8 L231.1 516.1 L231.5 516.1 L232.2 515.6 L232.0 515.1 L236.7 509.9 L237.0 508.7 L238.8 506.8 L238.9 506.6 L240.0 507.2 L241.7 508.5 L242.4 509.3 L243.3 510.1 L244.4 511.0 L244.8 511.9 L246.9 514.1 L247.3 514.3 L248.3 514.9 L248.7 515.2 L249.4 515.5 L251.5 516.2 L252.4 516.5 L253.8 517.0 L254.2 516.8 L256.0 517.8 L256.4 518.1 L258.7 519.6 L261.1 521.3 L261.9 522.1 L263.1 523.1 L263.7 523.5 L265.1 524.3 L266.7 525.4 L268.1 526.6 L269.2 527.4 L269.6 527.6 L270.2 528.0 L271.4 528.7 L272.8 529.7 L275.2 531.2 L277.3 532.8 L278.3 533.4 L279.3 534.5 L280.1 535.2 L280.7 535.5 L281.7 535.9 L282.0 536.0 L282.1 535.9 L282.1 536.0 L285.0 534.7 L285.3 534.4 L285.7 533.9 L286.0 533.4 L286.5 532.7 L288.2 528.9 L288.6 528.2 L288.8 528.0 L290.1 526.4 L290.5 525.9 L291.1 525.4 L293.3 524.2 L295.6 523.1 L296.3 522.9 L296.3 522.8 L296.9 522.8 L299.0 523.1 L299.8 523.1 L300.6 523.1 L301.2 523.0 L302.1 522.8 L303.4 522.5 L305.9 521.8 L306.1 521.8 L306.8 521.4 L307.6 520.9 L307.8 520.8 L308.1 520.8 L308.9 520.8 L310.2 520.7 L310.2 520.4 L309.5 519.4 L309.0 518.4 L308.6 517.7 L308.4 517.5 L308.2 517.3 L307.9 516.9 L308.2 516.7 L307.9 516.4 L307.7 516.3 L307.4 516.1 L307.1 516.0 L306.3 516.1 L305.7 515.9 L304.1 515.0 L303.8 514.7 L303.4 512.9 L302.8 511.7 L301.7 511.2 L302.0 510.4 L301.7 509.8 L301.2 509.7 L301.1 509.0 L301.4 508.6 L299.8 504.8 L293.8 504.3 L291.9 503.9 L291.8 503.0 L298.3 503.4 L298.9 503.2 L296.9 499.6 L296.3 499.6 L295.9 497.5 L295.0 497.6 L294.5 498.0 L293.4 498.0 L292.4 496.5 L295.9 495.9 L296.1 493.6 L297.0 492.1 L296.8 492.1 L295.7 492.1 L295.5 491.8 L294.7 489.7 L293.0 486.8 L292.8 486.3 L292.3 485.2 L292.3 485.2 L291.7 484.4 L291.2 483.5 L290.0 481.0 L289.1 479.5 L286.6 476.3 L286.1 475.4 L285.5 474.0 L285.6 473.4 L285.2 472.5 L284.8 471.5 L283.9 468.6 L283.8 468.0 L283.6 467.6 L283.4 467.0 L282.5 464.7 L281.4 461.9 L278.6 463.3 L276.7 462.9 L274.8 459.2 L273.0 459.5 L272.7 458.9 L272.6 455.6 L272.0 454.1 L267.5 445.4 L269.8 443.9 L267.0 439.5 L265.4 437.3 L262.1 432.5 L261.2 431.4 L260.7 430.9 L259.8 429.9 L259.8 429.4 L259.9 429.0 L260.3 428.3 L260.2 427.4 L259.9 426.6 L259.1 423.9 L255.1 417.3 L252.4 412.7 L249.2 407.6 L248.0 406.9 L242.5 399.3 L243.5 398.9 L246.0 398.2 L248.2 397.5 L248.8 397.4 L250.9 396.8 L247.7 393.0 L243.7 389.5 L240.7 386.9 L238.4 386.0 L238.3 388.1 L238.1 389.1 L237.1 391.0 L234.6 394.2 L234.3 395.0 L233.1 396.6 L231.4 398.1 L229.3 399.3 L223.3 401.9 L222.4 402.0 L220.8 400.6 L220.1 400.4 L219.6 400.2 L217.4 400.2 L217.4 400.4 L217.0 400.8 L215.8 401.9 L215.7 402.5 L212.3 402.5 L211.4 402.3 L210.0 401.9 L210.3 403.2 L208.5 406.9 L206.8 406.0 L206.7 405.8 L205.6 405.8 L205.5 404.4 L201.1 404.4 L200.3 401.6 L198.1 400.7 L197.1 399.8 L196.3 401.4 L191.0 399.4 L183.9 396.7 L182.8 396.6 L172.8 392.8 L172.1 394.5 L171.0 393.4 L171.0 401.4 L171.2 410.0 L172.3 425.6 L173.5 443.3 L173.9 450.3 L172.6 450.4 L171.5 450.2 L168.4 449.9 L167.6 450.2 L166.9 452.3 L166.5 453.2 L168.6 455.6 L162.0 466.0 L162.5 468.1 L162.5 474.5Z", "x": 225.3, "y": 467.1}, {"id": "wawer", "n": "Wawer", "d": "M312.4 348.7 L313.1 351.0 L314.0 353.5 L316.0 358.5 L318.2 363.0 L320.6 367.1 L323.5 371.3 L326.1 374.3 L328.6 376.7 L331.2 378.9 L333.3 380.4 L337.7 383.2 L340.9 385.0 L343.6 387.0 L346.5 389.6 L349.6 393.0 L351.2 395.0 L352.4 397.0 L353.8 399.7 L354.8 402.0 L355.7 404.5 L356.5 407.2 L357.1 410.4 L357.3 412.8 L357.6 414.6 L357.9 416.5 L358.4 418.2 L359.2 420.1 L360.2 422.0 L362.1 424.8 L364.0 426.9 L365.9 428.5 L367.9 429.9 L371.0 431.6 L373.7 433.0 L375.7 434.5 L377.1 435.8 L378.6 437.7 L379.8 439.6 L380.5 441.0 L381.2 442.8 L383.4 444.8 L387.2 444.1 L391.1 443.4 L393.8 442.2 L396.5 440.9 L396.4 437.6 L399.4 436.8 L405.3 435.2 L408.3 434.4 L411.4 433.6 L411.6 435.9 L422.6 434.1 L426.8 433.5 L428.0 433.3 L429.2 433.0 L430.2 432.8 L435.3 431.9 L439.8 431.2 L441.5 430.9 L442.9 430.7 L443.2 431.1 L445.5 430.0 L446.9 429.0 L447.8 428.3 L448.6 427.2 L450.1 426.4 L453.8 424.3 L456.5 422.8 L457.7 422.1 L459.8 421.0 L463.1 419.0 L466.6 417.2 L468.7 418.7 L470.3 419.8 L471.9 420.9 L474.5 422.7 L475.8 423.5 L478.9 425.7 L481.2 427.2 L483.3 428.6 L481.4 431.4 L486.5 435.6 L490.7 439.2 L491.2 439.7 L491.6 440.1 L499.2 429.7 L499.5 429.4 L499.8 428.5 L489.6 420.2 L491.4 417.7 L491.8 416.5 L492.7 413.7 L495.9 412.6 L497.1 411.2 L498.0 406.3 L498.4 403.9 L499.5 402.2 L500.4 400.7 L505.9 400.6 L505.8 398.7 L509.6 398.5 L509.0 396.5 L505.7 395.4 L505.5 389.2 L508.1 389.1 L508.6 391.7 L510.0 391.4 L508.9 388.2 L508.7 388.0 L496.4 371.2 L500.7 368.4 L503.1 364.5 L473.1 345.3 L471.4 343.7 L471.4 343.0 L444.6 342.2 L444.5 337.2 L443.9 335.9 L444.7 335.2 L444.0 333.4 L443.7 333.2 L444.4 331.6 L444.8 330.4 L445.0 328.0 L447.1 327.0 L444.1 321.1 L442.6 319.2 L443.4 313.5 L441.0 309.3 L439.7 309.4 L433.0 297.4 L433.9 297.1 L433.5 293.1 L433.6 290.6 L433.9 283.5 L439.4 278.8 L433.7 272.7 L431.3 271.4 L426.3 269.6 L422.8 270.2 L421.6 270.0 L416.2 266.5 L411.3 263.3 L406.2 259.9 L402.6 256.1 L397.2 249.4 L393.5 252.6 L381.8 256.3 L381.3 254.8 L380.2 255.1 L379.5 253.5 L373.3 255.6 L372.2 255.6 L369.5 256.7 L355.8 261.2 L353.0 253.1 L351.5 253.2 L350.6 254.0 L348.5 256.6 L346.6 259.0 L345.9 260.2 L345.5 260.4 L344.6 261.2 L339.8 269.1 L339.9 269.3 L339.3 270.2 L339.2 271.1 L339.1 271.8 L338.6 272.4 L337.3 273.4 L335.4 274.0 L329.2 274.1 L320.3 283.5 L310.3 294.2 L303.4 301.4 L303.0 301.2 L302.4 301.9 L302.1 303.1 L297.5 307.4 L300.6 310.1 L305.0 315.4 L306.9 318.4 L309.0 322.9 L310.1 326.4 L310.9 329.3 L311.6 334.3 L311.5 341.7 L311.7 343.8 L312.4 348.7Z", "x": 399.0, "y": 350.9}, {"id": "wilanow", "n": "Wilanów", "d": "M345.6 487.1 L347.4 486.2 L347.7 482.8 L348.2 480.2 L348.7 478.0 L349.5 476.4 L349.8 475.9 L350.2 475.4 L351.5 473.1 L352.4 471.4 L352.2 471.4 L352.1 471.2 L352.1 470.9 L352.3 470.7 L352.7 470.5 L353.0 470.4 L353.8 470.4 L353.9 470.1 L354.3 469.6 L354.3 468.8 L354.0 468.4 L353.8 467.7 L355.7 466.6 L359.8 462.7 L363.0 457.0 L365.8 454.4 L367.8 454.4 L369.9 453.9 L370.3 453.0 L369.3 449.5 L369.4 448.7 L371.2 446.9 L376.7 446.0 L383.4 444.8 L381.2 442.8 L380.5 441.0 L379.8 439.6 L378.6 437.7 L377.1 435.8 L375.7 434.5 L373.7 433.0 L371.0 431.6 L367.9 429.9 L365.9 428.5 L364.0 426.9 L362.1 424.8 L360.2 422.0 L359.2 420.1 L358.4 418.2 L357.9 416.5 L357.6 414.6 L357.3 412.8 L357.1 410.4 L356.5 407.2 L355.7 404.5 L354.8 402.0 L353.8 399.7 L352.4 397.0 L351.2 395.0 L349.6 393.0 L346.5 389.6 L343.6 387.0 L340.9 385.0 L337.7 383.2 L333.3 380.4 L331.2 378.9 L328.6 376.7 L326.1 374.3 L323.5 371.3 L320.6 367.1 L318.2 363.0 L316.0 358.5 L314.0 353.5 L313.1 351.0 L312.4 348.7 L311.6 349.4 L310.6 350.5 L310.0 351.8 L309.1 352.5 L307.9 352.9 L306.4 354.0 L305.8 354.8 L305.5 356.0 L305.6 356.7 L305.9 357.8 L306.1 358.9 L305.5 361.9 L304.8 363.3 L303.5 364.3 L301.8 364.6 L300.6 365.7 L299.5 370.8 L299.4 371.6 L299.6 372.8 L300.0 374.4 L293.9 375.1 L293.4 373.8 L283.9 367.4 L273.5 377.6 L273.3 378.6 L272.7 379.4 L271.2 380.8 L270.3 381.2 L269.9 382.1 L269.5 382.6 L268.8 383.2 L267.6 383.9 L265.1 385.2 L264.9 384.6 L264.7 384.7 L264.6 384.8 L265.0 385.3 L265.5 386.3 L264.3 387.0 L263.2 387.7 L263.3 387.9 L265.7 391.1 L268.4 395.2 L267.7 396.3 L265.6 396.2 L265.0 396.2 L264.3 396.0 L262.5 395.5 L260.4 395.2 L258.3 395.3 L257.9 395.3 L256.9 395.8 L255.8 396.1 L254.9 396.2 L253.0 396.5 L251.8 396.7 L251.4 396.7 L250.9 396.8 L248.8 397.4 L248.2 397.5 L246.0 398.2 L243.5 398.9 L242.5 399.3 L248.0 406.9 L249.2 407.6 L252.4 412.7 L255.1 417.3 L259.1 423.9 L259.9 426.6 L260.2 427.4 L260.3 428.3 L259.9 429.0 L259.8 429.4 L259.8 429.9 L260.7 430.9 L261.2 431.4 L262.1 432.5 L265.4 437.3 L267.0 439.5 L269.8 443.9 L267.5 445.4 L272.0 454.1 L272.6 455.6 L272.7 458.9 L273.0 459.5 L274.8 459.2 L276.7 462.9 L278.6 463.3 L281.4 461.9 L282.5 464.7 L283.4 467.0 L283.6 467.6 L283.8 468.0 L283.9 468.6 L284.8 471.5 L285.2 472.5 L285.6 473.4 L285.5 474.0 L286.1 475.4 L286.6 476.3 L289.1 479.5 L290.0 481.0 L291.2 483.5 L291.7 484.4 L292.3 485.2 L292.3 485.2 L292.8 486.3 L293.0 486.8 L294.7 489.7 L295.5 491.8 L295.7 492.1 L296.8 492.1 L297.0 492.1 L296.1 493.6 L295.9 495.9 L292.4 496.5 L293.4 498.0 L294.5 498.0 L295.0 497.6 L295.9 497.5 L296.3 499.6 L296.9 499.6 L298.9 503.2 L298.3 503.4 L291.8 503.0 L291.9 503.9 L293.8 504.3 L299.8 504.8 L301.4 508.6 L301.1 509.0 L301.2 509.7 L301.7 509.8 L302.0 510.4 L301.7 511.2 L302.8 511.7 L303.4 512.9 L303.8 514.7 L304.1 515.0 L305.7 515.9 L306.3 516.1 L307.1 516.0 L306.8 516.0 L306.1 515.6 L308.3 513.9 L311.7 511.2 L314.7 508.8 L316.2 507.6 L316.6 507.3 L317.5 506.6 L318.0 506.2 L316.6 503.7 L319.4 501.4 L325.1 495.6 L325.7 495.3 L327.3 495.8 L328.8 495.3 L331.0 494.2 L333.2 492.1 L334.4 490.8 L335.9 488.0 L337.0 484.8 L337.4 484.9 L338.0 482.2 L338.3 481.1 L341.2 478.9 L341.8 479.5 L342.6 482.2 L343.5 483.3 L344.6 486.2 L345.6 487.1Z", "x": 312.0, "y": 440.8}, {"id": "wlochy", "n": "Włochy", "d": "M166.5 453.2 L166.9 452.3 L167.6 450.2 L168.4 449.9 L171.5 450.2 L172.6 450.4 L173.9 450.3 L173.5 443.3 L172.3 425.6 L171.2 410.0 L171.0 401.4 L171.0 393.4 L171.0 375.4 L171.0 373.3 L171.0 373.1 L170.9 365.4 L170.8 362.2 L170.7 359.6 L170.7 358.3 L170.5 357.0 L170.2 356.0 L169.9 355.4 L168.5 353.3 L167.8 352.5 L166.6 351.6 L165.3 351.1 L144.3 342.9 L123.7 335.2 L122.5 334.6 L121.6 333.8 L120.7 332.7 L118.9 330.1 L117.9 328.8 L113.4 321.7 L112.4 320.2 L112.0 319.6 L111.7 319.3 L110.6 318.2 L109.4 317.2 L108.4 316.5 L107.6 316.0 L107.1 315.9 L106.6 315.7 L106.3 315.1 L106.0 315.2 L104.0 316.2 L100.6 318.2 L99.5 318.7 L98.1 318.8 L98.1 318.0 L97.3 317.9 L96.2 317.5 L95.4 316.9 L94.8 316.1 L94.5 315.4 L94.4 314.5 L94.5 313.7 L94.9 312.7 L95.4 312.0 L96.0 311.5 L96.7 311.2 L96.6 311.0 L96.0 310.5 L93.3 310.9 L89.4 308.9 L86.9 309.2 L85.1 308.9 L84.6 309.0 L84.4 309.9 L67.3 313.2 L52.9 316.2 L49.7 317.1 L45.8 318.4 L45.0 318.9 L44.4 319.7 L45.1 319.8 L53.2 325.1 L59.8 329.4 L63.7 332.0 L65.1 332.8 L66.3 333.3 L67.8 333.9 L67.5 337.2 L68.4 338.2 L69.5 339.2 L70.3 339.8 L71.4 340.5 L73.0 341.1 L75.1 341.9 L77.3 343.5 L80.2 345.1 L80.0 345.6 L82.0 348.4 L83.3 349.5 L85.9 351.4 L86.4 351.4 L90.5 349.4 L88.4 355.5 L87.6 357.7 L87.3 359.0 L85.2 364.8 L83.5 369.4 L81.3 376.0 L81.1 376.7 L81.0 377.0 L81.7 377.3 L84.4 378.1 L87.9 379.2 L87.6 380.4 L88.6 380.7 L89.9 381.1 L89.5 381.9 L89.9 382.1 L90.2 382.3 L90.4 382.5 L90.4 383.0 L90.4 387.3 L90.4 387.8 L90.4 389.2 L90.4 392.6 L90.4 393.5 L90.9 393.6 L91.8 393.7 L92.5 393.8 L92.7 394.0 L93.0 394.3 L93.3 394.6 L93.7 395.3 L94.1 396.1 L94.4 396.2 L94.8 396.5 L94.8 396.7 L95.5 397.1 L95.5 397.6 L95.2 397.8 L95.7 398.0 L97.1 398.7 L97.1 399.7 L97.2 400.1 L97.4 400.6 L97.8 401.0 L96.1 403.1 L98.2 404.2 L100.2 405.3 L102.1 406.3 L103.9 407.4 L103.3 408.6 L106.9 411.2 L109.3 412.8 L112.0 414.5 L112.6 414.8 L113.9 415.5 L118.4 417.7 L118.9 417.9 L120.6 418.5 L121.4 418.9 L123.1 420.2 L123.6 420.6 L124.5 420.9 L131.7 422.6 L131.7 428.7 L131.7 428.8 L132.9 429.6 L136.4 433.7 L137.2 434.7 L142.0 438.3 L145.0 440.0 L150.6 443.6 L151.7 443.9 L155.5 445.2 L158.0 446.0 L160.0 447.2 L166.5 453.2Z", "x": 124.5, "y": 374.9}, {"id": "zoliborz", "n": "Żoliborz", "d": "M164.2 221.6 L164.9 221.3 L166.3 221.3 L167.2 221.2 L168.1 221.1 L168.8 221.0 L169.5 220.9 L170.8 220.9 L170.8 221.2 L172.0 221.3 L173.5 221.3 L173.5 221.4 L173.7 221.4 L173.8 221.4 L174.0 221.4 L174.7 221.4 L175.1 221.4 L175.1 221.5 L180.4 221.7 L180.6 221.6 L180.9 221.7 L181.0 221.7 L183.8 221.8 L183.8 221.6 L185.8 221.7 L186.3 222.2 L186.4 222.3 L186.9 222.3 L186.9 222.2 L187.4 222.3 L189.8 222.0 L190.9 221.7 L191.0 221.7 L191.4 221.6 L191.6 221.5 L192.4 221.1 L192.3 221.1 L193.2 220.7 L193.2 220.7 L193.5 220.1 L193.6 220.0 L193.7 220.0 L193.8 220.2 L194.6 219.8 L194.7 220.0 L198.0 218.1 L197.0 216.1 L196.0 213.8 L195.0 210.9 L194.3 208.5 L193.6 206.0 L193.2 204.3 L192.9 202.7 L192.7 201.1 L192.4 199.4 L192.2 197.8 L192.1 195.4 L192.0 192.2 L191.9 190.4 L191.7 188.6 L191.4 186.9 L191.0 184.8 L190.5 182.8 L189.8 180.5 L189.1 178.7 L188.6 177.4 L188.0 176.1 L187.2 174.5 L186.2 172.7 L184.9 170.7 L183.7 168.9 L182.3 167.3 L179.3 169.4 L175.5 172.3 L174.4 170.9 L173.1 170.2 L171.9 169.7 L170.8 169.1 L169.5 170.5 L169.8 171.5 L169.8 172.0 L169.6 174.2 L169.6 174.4 L169.4 174.7 L169.1 175.0 L159.1 182.9 L158.9 183.6 L154.0 187.7 L151.1 190.4 L147.4 193.0 L146.4 192.4 L145.5 193.4 L145.0 193.0 L144.4 193.7 L144.1 194.8 L142.8 198.2 L139.3 202.7 L137.5 204.2 L136.4 206.2 L136.3 206.9 L133.9 213.7 L132.6 215.8 L131.5 216.9 L130.9 217.5 L129.3 217.8 L127.3 221.2 L123.9 226.1 L124.4 227.3 L124.8 226.8 L127.5 228.5 L128.3 228.9 L129.0 229.2 L132.2 229.5 L132.8 229.7 L134.7 229.3 L137.4 228.7 L139.1 228.6 L141.4 229.9 L141.9 230.0 L142.8 230.2 L142.9 230.2 L143.0 230.2 L143.0 230.2 L144.5 231.4 L145.6 231.6 L145.8 231.6 L146.7 231.0 L150.7 228.8 L151.0 229.1 L151.2 229.0 L151.6 228.8 L151.6 228.7 L152.3 228.2 L154.2 227.1 L155.4 226.4 L155.3 226.2 L162.3 222.2 L162.3 222.2 L162.3 222.1 L162.4 222.4 L164.2 221.6Z", "x": 161.3, "y": 207.5}];
-const RIVER=[[95.1, 58.1], [97.5, 85.4], [97.4, 88.1], [97.6, 90.8], [98.3, 94.5], [99.3, 97.7], [100.7, 101.1], [102.7, 104.5], [104.6, 107.2], [106.5, 109.2], [109.0, 111.5], [112.1, 113.9], [115.0, 115.6], [117.8, 117.0], [120.2, 118.6], [122.1, 120.0], [124.2, 121.9], [126.8, 124.7], [128.8, 127.5], [130.2, 129.9], [131.9, 133.6], [132.6, 134.8], [133.6, 136.4], [134.4, 137.6], [136.3, 139.5], [139.6, 142.4], [142.2, 145.7], [147.1, 148.7], [151.7, 150.9], [155.8, 152.2], [161.9, 153.8], [165.5, 155.1], [169.4, 157.0], [172.4, 158.8], [176.3, 161.2], [179.1, 163.7], [180.6, 165.2], [182.3, 167.3], [183.7, 168.9], [184.9, 170.7], [186.2, 172.7], [187.2, 174.5], [188.0, 176.1], [188.6, 177.4], [189.1, 178.7], [189.8, 180.5], [190.5, 182.8], [191.0, 184.8], [191.4, 186.9], [191.7, 188.6], [191.9, 190.4], [192.0, 192.2], [192.1, 195.4], [192.2, 197.8], [192.4, 199.4], [192.7, 201.1], [192.9, 202.7], [193.2, 204.3], [193.6, 206.0], [194.3, 208.5], [195.0, 210.9], [196.0, 213.8], [197.0, 216.1], [198.0, 218.1], [199.1, 220.3], [203.4, 228.0], [205.5, 231.7], [206.3, 233.1], [207.6, 235.3], [208.9, 237.6], [210.2, 239.8], [211.8, 242.1], [212.9, 243.5], [214.4, 245.2], [215.1, 246.0], [216.9, 247.5], [219.2, 249.6], [221.7, 251.9], [224.0, 254.3], [226.0, 256.4], [227.8, 258.4], [229.3, 260.2], [230.7, 262.1], [232.7, 264.9], [234.6, 267.7], [237.2, 272.1], [239.7, 276.7], [242.2, 281.9], [243.6, 284.4], [245.1, 287.0], [245.6, 287.8], [246.3, 288.7], [247.3, 290.2], [249.0, 292.2], [250.8, 293.9], [253.2, 295.9], [256.4, 297.9], [259.4, 299.3], [262.5, 300.4], [276.6, 300.8], [266.6, 300.9], [273.5, 301.0], [280.0, 301.0], [270.4, 301.2], [282.7, 301.3], [285.3, 301.8], [288.5, 302.7], [291.5, 303.9], [294.5, 305.5], [297.5, 307.4], [297.4, 307.4], [300.6, 310.1], [305.0, 315.4], [306.9, 318.4], [309.0, 322.9], [310.1, 326.4], [310.9, 329.3], [311.6, 334.3], [311.5, 341.7], [311.7, 343.8], [312.4, 348.7], [311.6, 349.4], [313.1, 351.0], [314.0, 353.5], [316.0, 358.5], [318.2, 363.0], [320.6, 367.1], [323.5, 371.3], [326.1, 374.3], [328.6, 376.7], [331.2, 378.9], [333.3, 380.4], [337.7, 383.2], [340.9, 385.0], [343.6, 387.0], [346.5, 389.6], [349.6, 393.0], [351.2, 395.0], [352.4, 397.0], [353.8, 399.7], [354.8, 402.0], [355.7, 404.5], [356.5, 407.2], [357.1, 410.4], [357.3, 412.8], [357.6, 414.6], [357.9, 416.5], [358.4, 418.2], [359.2, 420.1], [360.2, 422.0], [362.1, 424.8], [364.0, 426.9], [365.9, 428.5], [367.9, 429.9], [371.0, 431.6], [373.7, 433.0], [375.7, 434.5], [377.1, 435.8], [378.6, 437.7], [379.8, 439.6], [380.5, 441.0], [381.2, 442.8], [383.4, 444.8], [394.2, 460.4]];
-const DN=id=>DIST.find(d=>d.id===id).n;
-const AG=[{n:"Joanna Majewska",r:"Śródmieście, Wola, Ochota",t:"600 000 101"},{n:"Michał Sadowski",r:"Mokotów, Ursynów, Wilanów",t:"600 000 102"},{n:"Olena Kravets",r:"Praga, Targówek, Białołęka · UA/EN",t:"600 000 103"},{n:"Krzysztof Baran",r:"Lokale komercyjne i magazyny",t:"600 000 104"}];
-const L=[
- {id:1,cat:"res",tx:"sprzedaz",type:"mieszkanie",t:"Dwa pokoje w kamienicy przy Placu Zbawiciela",dist:"srodmiescie",street:"ul. Mokotowska",price:1189000,area:52,rooms:2,floor:"3 / 5",year:1912,v:0,ex:true,desc:"Wysokie sufity, oryginalne parkiety i odnowiona klatka schodowa. Okna na zielone podwórze, cicho mimo centrum. Metro Politechnika 6 minut pieszo.",ag:0,days:1},
- {id:2,cat:"res",tx:"sprzedaz",type:"mieszkanie",t:"Trzy pokoje z widokiem na Wolę biurową",dist:"wola",street:"ul. Grzybowska",price:1495000,area:68,rooms:3,floor:"14 / 22",year:2021,v:3,desc:"Mieszkanie w budynku z recepcją i siłownią. Miejsce w garażu podziemnym w cenie. Metro Rondo Daszyńskiego 4 minuty.",ag:0,days:3},
- {id:3,cat:"res",tx:"sprzedaz",type:"mieszkanie",t:"Rodzinne mieszkanie na Ursynowie przy parku",dist:"ursynow",street:"ul. Nowoursynowska",price:1069000,area:74,rooms:4,floor:"2 / 4",year:2005,v:1,desc:"Cztery pokoje, dwie łazienki, balkon na wschód. Szkoła i przedszkole na osiedlu, Las Kabacki 10 minut spacerem.",ag:1,days:2},
- {id:4,cat:"res",tx:"wynajem",type:"mieszkanie",t:"Kawalerka przy metrze Dworzec Wileński",dist:"pragapn",street:"ul. Targowa",price:2900,area:29,rooms:1,floor:"4 / 6",year:2019,v:3,desc:"Umeblowana kawalerka w nowym budynku, dostępna od 1 stycznia. Do czynszu doliczane media wg zużycia.",ag:2,days:4},
- {id:5,cat:"res",tx:"sprzedaz",type:"dom",t:"Dom w zabudowie bliźniaczej w Wilanowie",dist:"wilanow",street:"ul. Sarmacka",price:2690000,area:186,rooms:5,floor:"3 kondygnacje",year:2012,v:2,ex:true,desc:"Bliźniak z ogrodem 300 m² i garażem na dwa auta. Pompa ciepła, ogrzewanie podłogowe, taras na dachu.",ag:1,days:6},
- {id:6,cat:"res",tx:"sprzedaz",type:"mieszkanie",t:"Dwa pokoje na Saskiej Kępie",dist:"pragapd",street:"ul. Francuska",price:899000,area:46,rooms:2,floor:"1 / 3",year:1958,v:0,desc:"Mieszkanie w kameralnym budynku z ogrodem. Do remontu wg własnego pomysłu, księga wieczysta założona.",ag:2,days:7},
- {id:7,cat:"res",tx:"wynajem",type:"mieszkanie",t:"Trzy pokoje na Żoliborzu dla rodziny",dist:"zoliborz",street:"ul. Krasińskiego",price:5800,area:71,rooms:3,floor:"3 / 6",year:2016,v:1,desc:"Mieszkanie z miejscem postojowym i komórką lokatorską. Umowa najmu okazjonalnego, kaucja dwumiesięczna.",ag:0,days:5},
- {id:8,cat:"res",tx:"sprzedaz",type:"dom",t:"Dom wolnostojący w lesie na Wawrze",dist:"wawer",street:"ul. Patriotów",price:1850000,area:164,rooms:5,floor:"parter + piętro",year:2009,v:2,desc:"Działka 1000 m² z sosnami, cicha ulica, SKM do centrum w 20 minut. Kominek, garaż w bryle.",ag:2,days:9},
- {id:9,cat:"res",tx:"sprzedaz",type:"dzialka",t:"Działka budowlana na Białołęce",dist:"bialoleka",street:"ul. Ostródzka",price:720000,area:900,rooms:0,floor:"–",year:null,v:4,desc:"Działka z MPZP pod zabudowę jednorodzinną. Media w drodze, dojazd asfaltowy.",ag:2,days:12},
- {id:10,cat:"res",tx:"sprzedaz",type:"mieszkanie",t:"Mieszkanie z ogródkiem na Bemowie",dist:"bemowo",street:"ul. Powstańców Śląskich",price:829000,area:55,rooms:3,floor:"parter / 4",year:2018,v:3,desc:"Trzy pokoje i ogródek 45 m². Komórka lokatorska, miejsce w hali garażowej za dopłatą.",ag:0,days:8},
- {id:11,cat:"com",tx:"wynajem",type:"biuro",t:"Biuro 120 m² w biurowcu klasy A",dist:"mokotow",street:"ul. Domaniewska",price:9600,area:120,rooms:0,floor:"6 / 9",year:2014,v:1,desc:"Powierzchnia open space z salą konferencyjną. Recepcja, parking podziemny, blisko metra Wierzbno.",ag:3,days:3},
- {id:12,cat:"com",tx:"wynajem",type:"lokal",t:"Lokal usługowy z witryną na Ochocie",dist:"ochota",street:"ul. Grójecka",price:7400,area:84,rooms:0,floor:"parter",year:1965,v:5,ex:true,desc:"Narożny lokal z dwiema witrynami na ruchliwej ulicy. Zaplecze, WC, możliwość gastronomii.",ag:3,days:2},
- {id:13,cat:"com",tx:"wynajem",type:"magazyn",t:"Magazyn z rampą we Włochach",dist:"wlochy",street:"ul. Krakowiaków",price:21000,area:900,rooms:0,floor:"parter",year:2007,v:6,desc:"Hala z rampą i bramą wjazdową, wysokość 8 m, część biurowa 80 m². Blisko S8 i lotniska.",ag:3,days:10},
- {id:14,cat:"com",tx:"sprzedaz",type:"lokal",t:"Lokal inwestycyjny z najemcą na Targówku",dist:"targowek",street:"ul. Radzymińska",price:1290000,area:96,rooms:0,floor:"parter",year:2015,v:5,desc:"Lokal wynajęty sieci drogerii na 10 lat, umowa indeksowana. Zwrot ok. 7% rocznie.",ag:3,days:11}
-];
-const SOLD=[{d:"mokotow",t:"mieszkanie",a:61,days:23},{d:"srodmiescie",t:"mieszkanie",a:38,days:12},{d:"wilanow",t:"dom",a:212,days:41},{d:"wola",t:"lokal",a:70,days:18},{d:"ursynow",t:"mieszkanie",a:49,days:9},{d:"pragapd",t:"mieszkanie",a:57,days:27}];
-const TYPES={res:["mieszkanie","dom","dzialka"],com:["biuro","lokal","magazyn","dzialka"]};
-const fmt=n=>n.toLocaleString(lang==="pl"?"pl-PL":lang==="de"?"de-DE":lang==="uk"?"uk-UA":lang==="ru"?"ru-RU":"en-GB");
-const st={cat:"res",tx:"sprzedaz",dist:"",ex:false,chip:"all"};let cmp=[];
+    <dialog id="listing-dialog" aria-labelledby="listing-title">
+      <div class="dialog-inner">
+        <button class="close" id="listing-close" aria-label="Zamknij">×</button>
+        <div class="listing-layout">
+          <div class="listing-gallery">
+            <div class="listing-photo-main" id="listing-photo"></div>
+            <div class="thumbs" id="listing-thumbs"></div>
+          </div>
+          <div class="listing-info">
+            <div class="where" id="listing-location"></div>
+            <h2 id="listing-title"></h2>
+            <div class="price" id="listing-price"></div>
+            <table class="params" id="listing-params"></table>
+            <p id="listing-description"></p>
+            <div class="mortgage" id="mortgage">
+              <h3 data-i18n="mortgageTitle">Kalkulator kredytu</h3>
+              <div class="mortgage-fields">
+                <label
+                  ><span data-i18n="mortgagePrice">Cena (zł)</span
+                  ><input type="number" id="mortgage-price" step="10000" min="0"
+                /></label>
+                <label
+                  ><span data-i18n="mortgageDown">Wkład własny (%)</span
+                  ><input type="number" id="mortgage-down" value="20" min="0" max="90"
+                /></label>
+                <label
+                  ><span data-i18n="mortgageYears">Okres (lata)</span
+                  ><input type="number" id="mortgage-years" value="25" min="5" max="35"
+                /></label>
+                <label
+                  ><span data-i18n="mortgageRate">Oprocentowanie (%)</span
+                  ><input type="number" id="mortgage-rate" value="7" min="0" max="20" step="0.1"
+                /></label>
+              </div>
+              <div class="mortgage-result" id="mortgage-result"></div>
+              <small id="mortgage-details"></small>
+              <small data-i18n="mortgageNote"
+                >Oprocentowanie przykładowe – sprawdź aktualną ofertę banku. Wynik jest orientacyjny.</small
+              >
+            </div>
+            <svg class="minimap" id="listing-map" viewBox="0 0 520 546" width="100%" aria-hidden="true"></svg>
+            <form class="contact" id="viewing-form">
+              <b id="listing-agent"></b>
+              <input type="text" required aria-label="Imię" data-i18n-placeholder="fieldName" /><input
+                type="tel"
+                required
+                aria-label="Telefon"
+                data-i18n-placeholder="fieldPhone"
+              />
+              <textarea rows="2" aria-label="Wiadomość" id="viewing-message"></textarea>
+              <button class="btn" type="submit" data-i18n="bookViewing">Umów oglądanie</button>
+              <div class="ok" id="viewing-thanks" hidden data-i18n="bookingThanks">
+                Wiadomość wysłana. Agent zadzwoni, aby ustalić termin.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </dialog>
 
-function art(v,shade=0){
-  const sky=["#DCE7EA","#E4E9E3","#E9E4DA"][shade%3];
-  const P=[
-   `<rect x="70" y="50" width="180" height="180" fill="#E7DCCB"/><rect x="66" y="42" width="188" height="12" fill="#B8892E"/>${g(88,70,4,5,34,32,"#2F6E8E")}<rect x="140" y="196" width="40" height="34" fill="#14302B"/>`,
-   `<rect x="40" y="40" width="240" height="190" fill="#C9D2CF"/>${g(56,54,7,6,32,28,"#14302B")}`,
-   `<polygon points="60,130 160,60 260,130" fill="#14302B"/><rect x="76" y="128" width="168" height="102" fill="#EDE6D8"/><rect x="100" y="150" width="36" height="32" fill="#2F6E8E"/><rect x="184" y="150" width="36" height="32" fill="#2F6E8E"/><rect x="144" y="186" width="30" height="44" fill="#B8892E"/><circle cx="40" cy="180" r="30" fill="#7E9C84"/><circle cx="285" cy="170" r="34" fill="#7E9C84"/>`,
-   `<rect x="110" y="10" width="110" height="220" fill="#FFFFFF"/><rect x="110" y="10" width="110" height="8" fill="#14302B"/>${g(122,28,4,9,24,22,"#2F6E8E")}<rect x="20" y="120" width="80" height="110" fill="#C9D2CF"/>${g(30,132,3,4,24,24,"#5B6E69")}<rect x="232" y="90" width="70" height="140" fill="#C9D2CF"/>`,
-   `<rect x="0" y="170" width="320" height="70" fill="#9DB59A"/><path d="M40 200 L280 190" stroke="#B8892E" stroke-width="3" stroke-dasharray="8 6"/><circle cx="250" cy="70" r="24" fill="#F2D38B"/><rect x="70" y="160" width="6" height="40" fill="#14302B"/><rect x="250" y="156" width="6" height="40" fill="#14302B"/>`,
-   `<rect x="30" y="50" width="260" height="180" fill="#E7DCCB"/><rect x="30" y="140" width="260" height="90" fill="#14302B"/><rect x="46" y="152" width="150" height="66" fill="#2F6E8E" opacity=".85"/><rect x="210" y="152" width="64" height="78" fill="#B8892E"/>${g(50,66,5,2,48,30,"#5B6E69")}`,
-   `<polygon points="20,110 160,70 300,110 300,230 20,230" fill="#C9D2CF"/><rect x="40" y="150" width="70" height="80" fill="#5B6E69"/><rect x="125" y="150" width="70" height="80" fill="#5B6E69"/><rect x="210" y="150" width="70" height="80" fill="#B8892E"/><rect x="20" y="226" width="280" height="6" fill="#14302B"/>`];
-  return `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="${sky}"/>${P[v]}</svg>`;
-}
-const PHOTOS={"1": ["38936567/pexels-photo-38936567/free-photo-of-zabytkowy-budynek-mieszkalny-w-warszawie.jpeg", "15199382/pexels-photo-15199382/free-photo-of-salon-sofa-stolik-kawowy-dywan.jpeg", "13617690/pexels-photo-13617690.jpeg"], "2": ["36142301/pexels-photo-36142301/free-photo-of-widok-na-naroznik-nowoczesnego-apartamentowca-w-warszawie.jpeg", "5378405/pexels-photo-5378405.jpeg", "8082195/pexels-photo-8082195.jpeg"], "3": ["38936547/pexels-photo-38936547/free-photo-of-nowoczesne-budynki-mieszkalne-w-warszawie-polska.jpeg", "15199380/pexels-photo-15199380/free-photo-of-lozko-sypialnia-zaklad-roslina.jpeg", "7195739/pexels-photo-7195739.jpeg"], "4": ["40205450/pexels-photo-40205450/free-photo-of-rozswietlone-sloncem-balkony-w-jesiennej-poswiacie-warszawy.jpeg", "5378403/pexels-photo-5378403.jpeg", "34620428/pexels-photo-34620428/free-photo-of-nowoczesna-lazienka-z-zielonymi-plytkami-i-pralka.jpeg"], "5": ["30580640/pexels-photo-30580640/free-photo-of-nowoczesne-domy-blizniacze-o-symetrycznym-designie.jpeg", "10758468/pexels-photo-10758468.jpeg", "358592/pexels-photo-358592.jpeg"], "6": ["38652349/pexels-photo-38652349/free-photo-of-rustykalny-warszawski-budynek-o-historycznym-uroku.png", "29353199/pexels-photo-29353199/free-photo-of-wnetrze-kuchni-w-stylu-retro-z-niebieskimi-plytkami.jpeg", "30280216/pexels-photo-30280216/free-photo-of-przytulna-lazienka-z-rustykalnymi-drewnianymi-scianami-i-lustrem.jpeg"], "7": ["37645668/pexels-photo-37645668/free-photo-of-elegancka-architektura-w-warszawie-polska.png", "29252561/pexels-photo-29252561/free-photo-of-nowoczesne-minimalistyczne-biale-wnetrze-kuchni.jpeg", "34000185/pexels-photo-34000185/free-photo-of-nowoczesna-minimalistyczna-lazienka-z-plytkami-heksagonalnymi.jpeg"], "8": ["5644255/pexels-photo-5644255.jpeg", "5644257/pexels-photo-5644257.jpeg", "13617687/pexels-photo-13617687.jpeg"], "9": ["38209469/pexels-photo-38209469/free-photo-of-spokojna-letnia-laka-pod-czystym-blekitnym-niebem.jpeg", "40756771/pexels-photo-40756771/free-photo-of-widok-z-lotu-ptaka-na-podmiejska-dzielnice-z-czerwonymi-dachami.jpeg"], "10": ["31656176/pexels-photo-31656176/free-photo-of-nowoczesny-miejski-kompleks-apartamentowy-z-parkingiem.jpeg", "5378405/pexels-photo-5378405.jpeg", "15199380/pexels-photo-15199380/free-photo-of-lozko-sypialnia-zaklad-roslina.jpeg"], "11": ["1170412/pexels-photo-1170412.jpeg", "8297858/pexels-photo-8297858.jpeg", "5483237/pexels-photo-5483237.jpeg"], "12": ["12700829/pexels-photo-12700829.jpeg", "39580968/pexels-photo-39580968/free-photo-of-urocza-szwajcarska-fasada-piekarni-z-balkonem.jpeg"], "13": ["29878769/pexels-photo-29878769/free-photo-of-symetryczny-zielony-magazyn-przemyslowy-zewnetrzny.jpeg", "4481327/pexels-photo-4481327.jpeg", "12069525/pexels-photo-12069525.jpeg"], "14": ["39580968/pexels-photo-39580968/free-photo-of-urocza-szwajcarska-fasada-piekarni-z-balkonem.jpeg", "12700829/pexels-photo-12700829.jpeg"]};
-const img=(o,i,w)=>{const p=(PHOTOS[o.id]||[])[i];if(!p)return art(o.v,o.id+i);const id=p.split("/")[0];return `<img src="img/${id}${w<700?"_s":""}.jpg" alt="" loading="lazy">`};
-function g(x,y,c,r,dx,dy,col){let s="";for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+=`<rect x="${x+j*dx}" y="${y+i*dy}" width="${dx*.55}" height="${dy*.55}" fill="${col}"/>`;return s}
-function drawMap(svg,interactive,hl){
-  const cnt={};L.filter(o=>!interactive||(o.cat===st.cat&&o.tx===st.tx)).forEach(o=>cnt[o.dist]=(cnt[o.dist]||0)+1);
-  const riv="M"+RIVER.map(p=>p.join(" ")).join(" L");
-  svg.innerHTML=DIST.map(d=>{const on=(interactive?st.dist:hl)===d.id;const n=cnt[d.id]||0;
-   return `<g class="district${on?" on":""}${interactive&&!n?" empty":""}" data-id="${d.id}" ${interactive?`tabindex="0" role="button" aria-pressed="${on}" aria-label="${d.n}: ${n}"`:""}><path d="${d.d}"/></g>`}).join("")
-   +`<path class="river" d="${riv}"/><path class="river-hl" d="${riv}"/>`
-   +DIST.map(d=>{const on=(interactive?st.dist:hl)===d.id;const n=cnt[d.id]||0;return `<g class="lbl${on?" on":""}"><text x="${d.x}" y="${d.y}" text-anchor="middle">${d.n}</text>${interactive&&n?`<text class="n" x="${d.x}" y="${d.y+14}" text-anchor="middle">${n}</text>`:""}</g>`}).join("")
-   +`<text x="${RIVER[8][0]+12}" y="${RIVER[8][1]-4}" class="wisla">Wisła</text>`;
-  if(interactive)svg.querySelectorAll(".district").forEach(el=>{const act=()=>{st.dist=st.dist===el.dataset.id?"":el.dataset.id;document.getElementById("f-dist").value=st.dist;render()};el.onclick=act;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}}});
-}
-function fillSelects(){
-  const ft=document.getElementById("f-type"),cur=ft.value;
-  ft.innerHTML=`<option value="">${t("any")}</option>`+TYPES[st.cat].map(k=>`<option value="${k}">${t("types")[k]}</option>`).join("");
-  if(TYPES[st.cat].includes(cur))ft.value=cur;
-  const fd=document.getElementById("f-dist");fd.innerHTML=`<option value="">${t("all")}</option>`+DIST.map(d=>`<option value="${d.id}">${d.n}</option>`).join("");fd.value=st.dist;
-  document.getElementById("rooms-l").style.display=st.cat==="res"?"":"none";
-  document.getElementById("f-price").placeholder=lang==="pl"?"bez limitu":"—";
-}
-function list(){
-  const ty=document.getElementById("f-type").value,pr=+document.getElementById("f-price").value||1e12,ar=+document.getElementById("f-area").value||0,ro=st.cat==="res"?(+document.getElementById("f-rooms").value||0):0;
-  let r=L.filter(o=>o.cat===st.cat&&o.tx===st.tx&&(!ty||o.type===ty)&&(!st.dist||o.dist===st.dist)&&o.price<=pr&&o.area>=ar&&o.rooms>=ro&&(st.chip!=="ex"||o.ex)&&(st.chip!=="bud"||o.price<=(o.tx==="wynajem"?6000:1200000))&&(st.chip!=="fam"||o.rooms>=3));
-  const s=document.getElementById("sort").value;
-  r.sort(s==="pa"?(a,b)=>a.price-b.price:s==="pd"?(a,b)=>b.price-a.price:s==="m2"?(a,b)=>a.price/a.area-b.price/b.area:(a,b)=>a.days-b.days);return r}
-const cur=()=>(lang==="uk"||lang==="ru")?"зл":"zł";
-const priceTxt=o=>o.tx==="wynajem"?`${fmt(o.price)} ${cur()} <small>${t("perm")}</small>`:`${fmt(o.price)} ${cur()} <small>${fmt(Math.round(o.price/o.area))} ${cur()}/m²</small>`;
-const roomW=n=>{const f=t("rr");return n===1?f[0]:(n<5?f[1]:f[2])};
-function render(){
-  drawMap(document.getElementById("map"),true);
-  const r=list(),gEl=document.getElementById("grid");
-  document.getElementById("res-title").textContent=`${st.tx==="sprzedaz"?t("sale"):t("forrent")}: ${st.chip==="ex"?t("e1")+", ":""}${st.dist?DN(st.dist):t("all")} (${r.length})`;
-  document.getElementById("showbtn").textContent=`${t("show")} (${r.length})`;
-  gEl.innerHTML=r.length?r.map(o=>{const on=cmp.includes(o.id);return `<article class="card${on?" in-cmp":""}"><button class="card-open" data-id="${o.id}" aria-label="${o.t}"><span class="pic">${img(o,0,640)}<span class="tag">${t("types")[o.type]}</span>${o.ex?`<span class="tag ex">${t("exc")}</span>`:""}</span>
-   <span class="body"><span class="price">${priceTxt(o)}</span><h3>${o.t}</h3><span class="where">${DN(o.dist)}, ${o.street}</span>
-   <span class="facts"><span><b>${fmt(o.area)}</b> m²</span>${o.rooms?`<span><b>${o.rooms}</b> ${roomW(o.rooms)}</span>`:""}${o.year?`<span>${t("yr")} <b>${o.year}</b></span>`:""}</span></span></button><button class="cmp-t" type="button" data-c="${o.id}" aria-pressed="${on}">${on?t("cmpIn"):t("cmpAdd")}</button></article>`}).join("")
-   :`<div class="empty"><p><b>${t("none")}</b> ${t("noneh")}</p><button class="btn ghost" onclick="document.getElementById('reset').click()">${t("reset")}</button></div>`;
-  gEl.querySelectorAll(".card-open").forEach(c=>c.onclick=()=>openD(+c.dataset.id));
-  gEl.querySelectorAll(".cmp-t").forEach(c=>c.onclick=()=>toggleCmp(+c.dataset.c));
-  chipsUI();distList();cmpBar();
-  document.getElementById("sold").innerHTML=SOLD.map(s=>`<div><b>${t("sold")} · ${s.days} ${t("days")}</b><span>${t("types")[s.t]}, ${s.a} m², ${DN(s.d)}</span></div>`).join("");
-}
-function openD(id){
-  const o=L.find(x=>x.id===id),a=AG[o.ag],n=(PHOTOS[o.id]||[0,1,2]).length;
-  const show=i=>{document.getElementById("d-main").innerHTML=img(o,i,1100);document.querySelectorAll("#d-thumbs button").forEach((b,j)=>b.setAttribute("aria-current",i===j))};
-  document.getElementById("d-thumbs").innerHTML=[...Array(n)].map((_,i)=>`<button aria-label="${i+1}">${img(o,i,300)}</button>`).join("");
-  document.querySelectorAll("#d-thumbs button").forEach((b,i)=>b.onclick=()=>show(i));show(0);
-  const no=`WN-${String(o.id).padStart(4,"0")}`,p=t("p");
-  document.getElementById("d-where").textContent=`${t("types")[o.type]} · ${DN(o.dist)}, ${o.street}`;
-  document.getElementById("d-title").textContent=o.t;
-  document.getElementById("d-price").innerHTML=priceTxt(o);
-  document.getElementById("d-params").innerHTML=[[p.area,`${fmt(o.area)} m²`],o.rooms?[p.rooms,o.rooms]:null,[p.floor,o.floor],o.year?[p.year,o.year]:null,[p.tx,o.tx==="sprzedaz"?t("buy"):t("rent")],[p.no,no]].filter(Boolean).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
-  document.getElementById("d-desc").textContent=o.desc;
-  drawMap(document.getElementById("d-map"),false,o.dist);
-  document.getElementById("d-agent").textContent=`${t("agent")}: ${a.n}, tel. ${a.t}`;
-  document.getElementById("d-msg").value=`${t("msg")} ${no}.`;
-  document.getElementById("calc").hidden=o.tx!=="sprzedaz";document.getElementById("m-price").value=o.price;calc();
-  document.getElementById("dok").hidden=true;document.getElementById("dlg").showModal();
-}
-function chipsUI(){
-  document.getElementById("chip-bud").textContent=st.tx==="wynajem"?t("chipBudR"):t("chipBudS");
-  document.getElementById("chip-fam").hidden=st.cat!=="res";
-  document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.chip===st.chip));
-}
-function distList(){
-  const cnt={};L.filter(o=>o.cat===st.cat&&o.tx===st.tx).forEach(o=>cnt[o.dist]=(cnt[o.dist]||0)+1);
-  const el=document.getElementById("dlist");
-  el.innerHTML=`<button type="button" data-d="" aria-pressed="${!st.dist}">${t("allD")}</button>`+DIST.filter(d=>cnt[d.id]).map(d=>`<button type="button" data-d="${d.id}" aria-pressed="${st.dist===d.id}">${d.n}<b>${cnt[d.id]}</b></button>`).join("");
-  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{st.dist=b.dataset.d;document.getElementById("f-dist").value=st.dist;render()});
-}
-function toggleCmp(id){
-  const i=cmp.indexOf(id);
-  if(i>=0)cmp.splice(i,1);else{if(cmp.length>=3){alertMax();return}cmp.push(id)}
-  render();
-}
-function alertMax(){const p=document.getElementById("pills");p.insertAdjacentHTML("afterbegin",`<em style="color:var(--brass)">${t("cmpMax")}</em>`)}
-function cmpBar(){
-  document.getElementById("cmpbar").classList.toggle("show",cmp.length>0);
-  document.body.style.paddingBottom=cmp.length?"70px":"";
-  document.getElementById("pills").innerHTML=cmp.map(id=>{const o=L.find(x=>x.id===id);return `<span>${o.t.length>34?o.t.slice(0,32)+"…":o.t}<button type="button" aria-label="×" data-x="${id}">×</button></span>`}).join("");
-  document.querySelectorAll("#pills [data-x]").forEach(b=>b.onclick=()=>toggleCmp(+b.dataset.x));
-  document.getElementById("cmpopen").textContent=`${t("cmpOpen")} (${cmp.length})`;
-}
-const monthly=(price,down=20,years=25,rate=7)=>{const loan=price*(1-down/100),n=years*12,r=rate/1200;return r?loan*r/(1-Math.pow(1+r,-n)):loan/n};
-function openCmp(){
-  const b=document.getElementById("cmpbody");
-  if(cmp.length<2){b.innerHTML=`<p>${t("cmpNeed")}</p>`}else{
-    const it=cmp.map(id=>L.find(o=>o.id===id)),sale=it.every(o=>o.tx==="sprzedaz"),p=t("p");
-    const minP=Math.min(...it.map(o=>o.price)),minM=Math.min(...it.map(o=>o.price/o.area)),maxA=Math.max(...it.map(o=>o.area));
-    const td=(v,best)=>`<td${best?' class="best"':""}>${v}</td>`;
-    b.innerHTML=`<table class="cmptab"><thead><tr><th></th>${it.map(o=>`<th>${img(o,0,640)}${o.t}</th>`).join("")}</tr></thead><tbody>
-    <tr><td>${t("rDist")}</td>${it.map(o=>`<td>${DN(o.dist)}</td>`).join("")}</tr>
-    <tr><td>${t("rPrice")}</td>${it.map(o=>td(`${fmt(o.price)} ${cur()}${o.tx==="wynajem"?" "+t("perm"):""}`,o.price===minP)).join("")}</tr>
-    <tr><td>${t("rPsm")}</td>${it.map(o=>td(`${fmt(Math.round(o.price/o.area))} ${cur()}`,o.price/o.area===minM)).join("")}</tr>
-    <tr><td>${t("rArea")}</td>${it.map(o=>td(`${fmt(o.area)} m²`,o.area===maxA)).join("")}</tr>
-    <tr><td>${t("rRooms")}</td>${it.map(o=>`<td>${o.rooms||"–"}</td>`).join("")}</tr>
-    <tr><td>${t("rYear")}</td>${it.map(o=>`<td>${o.year||"–"}</td>`).join("")}</tr>
-    ${sale?`<tr><td>${t("rMonthly")}</td>${it.map(o=>td(`${fmt(Math.round(monthly(o.price)))} ${cur()}`,o.price===minP)).join("")}</tr>`:""}
-    </tbody></table>`}
-  document.getElementById("cmpdlg").showModal();
-}
-function calc(){
-  const pr=+document.getElementById("m-price").value||0,dn=Math.min(90,Math.max(0,+document.getElementById("m-down").value||0)),yr=Math.max(1,+document.getElementById("m-years").value||25),rt=Math.max(0,+document.getElementById("m-rate").value||0);
-  const m=monthly(pr,dn,yr,rt),loan=pr*(1-dn/100);
-  document.getElementById("m-res").textContent=`${fmt(Math.round(m))} ${cur()} ${t("mPer")}`;
-  document.getElementById("m-det").textContent=`${t("mLoan")}: ${fmt(Math.round(loan))} ${cur()} · ${t("mInt")} ${fmt(Math.round(Math.max(0,m*yr*12-loan)))} ${cur()}`;
-}
-function applyLang(l){
-  lang=l;document.documentElement.lang=l==="uk"?"uk":l;
-  document.querySelectorAll("[data-i]").forEach(e=>{const v=t(e.dataset.i);if(typeof v==="string")e.textContent=v});
-  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
-  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
-  fillSelects();render();
-}
-document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>applyLang(b.dataset.l));
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));fillSelects();render()});
-document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{st.tx=b.dataset.tx;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
-document.getElementById("f-dist").onchange=e=>{st.dist=e.target.value;render()};
-["f-type","f-price","f-area","f-rooms","sort"].forEach(id=>document.getElementById(id).addEventListener("input",render));
-document.getElementById("reset").onclick=()=>{["f-type","f-price","f-area","f-rooms"].forEach(id=>document.getElementById(id).value="");st.dist="";st.chip="all";fillSelects();render()};
-const goCat=(c,ex)=>{st.chip=ex?"ex":"all";document.querySelector(`.tabs button[data-cat="${c}"]`).click()};
-document.getElementById("e-ex").onclick=()=>goCat("res",true);
-document.getElementById("e-com").onclick=()=>goCat("com");
-document.getElementById("nav-comm").onclick=()=>goCat("com");
-document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{st.chip=b.dataset.chip;render()});
-document.getElementById("cmpopen").onclick=openCmp;
-document.getElementById("cmpclear").onclick=()=>{cmp=[];render()};
-document.getElementById("cmpclose").onclick=()=>document.getElementById("cmpdlg").close();
-document.getElementById("cmpdlg").onclick=e=>{if(e.target.id==="cmpdlg")e.target.close()};
-["m-price","m-down","m-years","m-rate"].forEach(id=>document.getElementById(id).addEventListener("input",calc));
-document.getElementById("dclose").onclick=()=>document.getElementById("dlg").close();
-document.getElementById("dlg").onclick=e=>{if(e.target.id==="dlg")e.target.close()};
-document.getElementById("dform").onsubmit=e=>{e.preventDefault();document.getElementById("dok").hidden=false};
-document.getElementById("valform").onsubmit=e=>{e.preventDefault();document.getElementById("valok").hidden=false};
-document.getElementById("nform").onsubmit=e=>{e.preventDefault();document.getElementById("nok").hidden=false};
-document.getElementById("agents").innerHTML=AG.map(a=>`<div class="agent"><div class="avatar">${a.n.split(" ").map(x=>x[0]).join("")}</div><div><b>${a.n}</b><span>${a.r}</span><br><a href="tel:+48${a.t.replace(/ /g,"")}">${a.t}</a></div></div>`).join("");
-document.querySelector('[data-ph="name"]').dataset.ph="name";
-fillSelects();render();
-</script>
-</body>
+    <script type="module" src="js/main.js"></script>
+  </body>
 </html>
